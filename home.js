@@ -12,3 +12,17 @@ function series(item) {
     genres:(a.tags||[]).filter(t=>t.attributes.group==="genre").map(t=>t.attributes.name.en),
     cover:cover && "/cover/"+item.id+"/"+cover};
 }
+
+function spotlight() {
+  const options=[naruto,...trending.slice(0,4)];
+  const book=options[slide%options.length];
+  byId("label").textContent="SPOTLIGHT  /  0"+(slide+1);
+  byId("featured").textContent=book.title;
+  byId("pitch").textContent=book.summary || book.genres.join(" · ");
+  byId("poster").onerror=()=>byId("poster").hidden=true;
+  byId("poster").hidden=!book.cover;
+  if(book.cover) byId("poster").src=book.cover;
+  byId("browse").onclick=()=>showDetails(book);
+  byId("rotate").hidden=options.length<2;
+  byId("rotate").onclick=()=>{slide=(slide+1)%options.length;spotlight();};
+}
