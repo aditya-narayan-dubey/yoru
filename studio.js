@@ -287,3 +287,60 @@ function suggest(book,links=[]) {
     box.append(button);
   }
 }
+
+function requestProfile(id,book) {
+  profileRequest?.abort();
+  const controller=profileRequest=new AbortController();
+  const facts=byId("facts");
+  facts.replaceChildren();
+  suggest(book);
+  if(!id) {
+    facts.textContent="Select an edition for publication details.";
+    return;
+  }
+  function field(label) {
+    const group=document.createElement("div");
+    const key=document.createElement("dt");
+    const value=document.createElement("dd");
+    key.textContent=label;
+    value.textContent="…";
+    group.append(key,value);
+    facts.append(group);
+    return value;
+  }
+  const author=field("Author");
+  const artist=field("Artist");
+  const status=field("Status");
+  const year=field("Year");
+  const finalNumber=field("Final chapter");
+  const rating=field("MangaDex rating");
+  async function fetchData(route) {
+    const response=await fetch("/"+route+"?id="+encodeURIComponent(id),{signal:controller.signal});
+    if(!response.ok) throw Error();
+    return response.json();
+  }
+  fetchData("profile").then(({data})=>{
+    if(controller.signal.aborted) return;
+    const a=data.attributes;
+    const names=role=>data.relationships.filter(r=>r.type===role).map(r=>r.attributes?.name).filter(Boolean).join(", ") || "Unknown";
+    author.textContent=names("author");
+    artist.textContent=names("artist");
+    status.textContent=a.status || "Unknown";
+    year.textContent=a.year || "Unknown";
+    finalNumber.textContent=a.lastChapter ? "Ch. "+a.lastChapter : "Unlisted";
+    byId("summary").textContent=a.description?.en || book.summary || "";
+    const info=series(data);
+    byId("tags").textContent=info.genres.join(" · ");
+    if(info.cover) {
+      byId("jacket").hidden=false;
+      byId("jacket").src=info.cover;
+    }
+    suggest(info,data.relationships);
+  }).catch(()=>{
+    if(!controller.signal.aborted) for(const cell of [author,artist,status,year,finalNumber]) cell.textContent="Unavailable";
+  });
+  fetchData("score").then(({statistics})=>{
+    const score=statistics[id]?.rating?.average;
+    if(!controller.signal.aborted) rating.textContent=score ? "★ "+score.toFixed(2)+" / 10" : "Unrated";
+  }).catch(()=>{if(!controller.signal.aborted) rating.textContent="Unavailable";});
+}
