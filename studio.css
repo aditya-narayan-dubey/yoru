@@ -84,3 +84,6 @@ body { width:min(94%,1440px) }
 #leaders:not(.expanded) button:nth-child(n+8) { display:none }
 #leaders b { font:italic bold 18px Georgia; color:#9a93aa }
 #leaders button:nth-child(-n+3) b { color:var(--accent) }
+#leaders img { width:53px; height:76px; border-radius:6px; object-fit:cover }
+#leaders span { overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden }
+#leaders em { display:block; color:#bcb6c7; font:12px system-ui; margin-top:5px }
