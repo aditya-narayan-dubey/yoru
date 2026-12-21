@@ -100,7 +100,10 @@ function fillProfile(book) {
 }
 details.addEventListener("close",()=>{
   document.title="Yoru";
-  if(location.hash.startsWith("#series/")) history.back();
+  if(location.hash.startsWith("#series/")) {
+    if(history.state?.fromYoru) history.back();
+    else history.replaceState(null,"",location.pathname);
+  }
   if(collection.open) drawCollection();
 });
 function routeSeries(){
