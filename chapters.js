@@ -55,8 +55,7 @@ function prepareChapters(book) {
       for (const item of data) {
         const name = item.attributes.title.en || Object.values(item.attributes.title)[0];
         option(name,()=>{
-          requestProfile(item.id,book);
-          chapterList(item.id,name);
+          showDetails({id:item.id,dex:item.id,title:name,genres:[]});
         });
       }
     });
