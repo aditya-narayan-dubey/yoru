@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yoru</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <header><strong aria-hidden="true">☾</strong><button id="add">＋ Open pages</button></header>
+  <input hidden id="files" type="file" multiple accept="image/png,image/jpeg,image/webp">
+  <main>
+    <section>
+      <small id="tag">ORIGINAL SHORT &nbsp; / &nbsp; 01</small>
+      <h1 id="title">Last Train<br>to Dawn</h1>
+      <p id="description">A silent station. A train that only comes once a century. Three moments before sunrise.</p>
+      <button id="read">Start reading →</button>
+    </section>
+    <img src="night.svg" alt="A train crossing a mountain bridge under a coral moon">
+  </main>
+  <footer>MY LIBRARY <span>01</span></footer>
+  <p>Open JPG, PNG or WebP pages together to read them in filename order. Your files stay on this device and close when you reload.</p>
+  <dialog aria-label="Page reader">
+    <header><b id="counter" aria-live="polite"></b><button id="close">Close ×</button></header>
+    <article><img id="page" alt=""><p id="caption"></p></article>
+    <nav><button id="prev">← Previous</button><button id="next">Next →</button></nav>
+  </dialog>
+</body>
+</html>
