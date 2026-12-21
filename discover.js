@@ -142,6 +142,7 @@ function renderCard(book, shelf=grid) {
     catch { byId("status").textContent = "Bookmarks only available until reload."; }
   };
   card.append(link, tags, star);
+  cardStatus(book,card);
   shelf.append(card);
 }
 
