@@ -1,0 +1,14 @@
+const naruto = {...picks.find(b=>b.id===11),
+  cover:"/cover/a787b10a-02d0-46c0-8236-0d01d69ad4a3/a2b399c6-a938-4971-89f3-870b30038e5a.jpg",
+  summary:"A young ninja with a dangerous secret sets his sights on becoming the leader of the village that shunned him."};
+let trending = [];
+let slide = 0;
+
+function series(item) {
+  const a=item.attributes;
+  const title=a.title.en || a.altTitles?.find(t=>t.en)?.en || Object.values(a.title)[0];
+  const cover=item.relationships?.find(r=>r.type==="cover_art")?.attributes?.fileName;
+  return {title, id:item.id, dex:item.id, summary:a.description?.en?.slice(0,1200),
+    genres:(a.tags||[]).filter(t=>t.attributes.group==="genre").map(t=>t.attributes.name.en),
+    cover:cover && "/cover/"+item.id+"/"+cover};
+}
