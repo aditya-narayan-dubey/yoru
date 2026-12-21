@@ -144,3 +144,4 @@ body { width:min(94%,1440px) }
 #outlets:not(:empty) { padding:14px; margin:12px 0; background:var(--panel); border-radius:14px; font-size:14px }
 #outlets summary { cursor:pointer; padding:10px 0 }
 #outlets a { display:inline-block; color:var(--accent); padding:9px }
+#pdfBox { width:92vw; height:92dvh }
