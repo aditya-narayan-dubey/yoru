@@ -204,6 +204,16 @@ byId("files").onchange = async event => {
   let files = Array.from(event.target.files);
   if (!files.length) return;
   event.target.value="";
+  if(files.some(f=>/\.(cbz|zip|pdf)$/i.test(f.name)) && files.length>1) return alert("Select only one archive or PDF.");
+  if(/\.pdf$/i.test(files[0].name)){
+    const url=URL.createObjectURL(new Blob([files[0]],{type:"application/pdf"}));
+    const box=byId("pdfBox");
+    byId("pdfFrame").src=url;
+    byId("pdfClose").onclick=()=>box.close();
+    box.onclose=()=>{ byId("pdfFrame").src="about:blank"; URL.revokeObjectURL(url); };
+    box.showModal();
+    return;
+  }
   files.sort((a,b) => a.name.localeCompare(b.name, "en", {numeric:true}));
   if (!demo) pages.forEach(url => URL.revokeObjectURL(url));
   pages = files.map(file => URL.createObjectURL(file));
