@@ -84,3 +84,7 @@ Press Escape, click outside, or select Maybe later to dismiss. Use Show featured
 Open a title or choose a MangaDex edition to see its author, artist, year, publication status, final chapter number and community average where available. The final chapter number is publisher metadata as recorded on MangaDex. Gaps, extras and different editions mean it can differ from the count of readable English chapters in the loaded list.
 
 Search loaded English chapters by exact number or part of the chapter title. Use Load more chapters to include further results. Highest first changes the displayed order only. Reader navigation stays in ascending order. Related entries use MangaDex relationships. Suggestions marked Similar share genres with the selected title.
+
+## Chapter availability
+
+Open a series to check its English edition. Counts are based on non-external MangaDex entries with listed pages, deduplicated by chapter number. Card badges appear after checking an edition during this visit. Complete means that whole numbers from 1 to the reported final chapter appear in the loaded feed for a completed edition. Missing ranges use that same numbering convention. Individual image servers may still fail. Load more before relying on a partial feed.
