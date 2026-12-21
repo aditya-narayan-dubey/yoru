@@ -28,3 +28,57 @@ const query = byId("query");
 const genre = byId("genre");
 const grid = byId("grid");
 
+function renderBooks() {
+  const source = savedOnly ? bookmarks : books;
+  const previous = genre.value;
+  const genres = new Set(source.flatMap(book => book.genres));
+  genre.replaceChildren(new Option("All genres", ""));
+  for (const name of [...genres].sort()) genre.add(new Option(name,name));
+  if (genres.has(previous)) genre.value = previous;
+
+  const term = query.value.trim().toLowerCase();
+  const matches = source.filter(book =>
+    (source === books && books !== picks || book.title.toLowerCase().includes(term)) &&
+    (!genre.value || book.genres.includes(genre.value))
+  );
+  grid.replaceChildren();
+  byId("saved").setAttribute("aria-pressed", savedOnly);
+  byId("saved").textContent = savedOnly ? "← All titles" : "My bookmarks";
+  byId("status").textContent = (savedOnly ? "Bookmarks" : message) + " · " +
+    (matches.length || (savedOnly ? "No matches. Use ☆ to save a title." : "No matches. Try another title or genre."));
+  matches.forEach(renderCard);
+}
+
+function renderCard(book) {
+  const card = document.createElement("div");
+  card.className = "card";
+  const link = document.createElement("a");
+  link.href = "https://myanimelist.net/manga/" + book.id;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  const art = document.createElement("div");
+  art.className = "art";
+  art.textContent = book.title;
+  art.style.setProperty("--hue", book.id * 53 % 360);
+  art.setAttribute("aria-hidden","true");
+  const image = new Image();
+  image.alt = "";
+  image.onload = () => art.replaceChildren(image);
+  if (book.cover) image.src = book.cover;
+  link.append(art, book.title);
+  const tags = document.createElement("p");
+  tags.textContent = book.genres.slice(0,2).join(" · ");
+  const star = document.createElement("button");
+  const exists = bookmarks.some(item => item.id === book.id);
+  star.textContent = exists ? "★" : "☆";
+  star.setAttribute("aria-label",(exists ? "Remove " : "Save ") + book.title);
+  star.onclick = () => {
+    bookmarks = exists ? bookmarks.filter(item => item.id !== book.id) : [...bookmarks, book];
+    renderBooks();
+    try { localStorage.setItem("yoru-books", JSON.stringify(bookmarks)); }
+    catch { byId("status").textContent = "Bookmarks only available until reload."; }
+  };
+  card.append(link, tags, star);
+  grid.append(card);
+}
+
