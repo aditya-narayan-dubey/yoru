@@ -339,6 +339,7 @@ function requestProfile(id,book) {
     }
     profiles.set(id,a);
     displayCoverage(id);
+    alternateEditions(data,controller.signal);
     suggest(info,data.relationships);
   }).catch(()=>{
     if(!controller.signal.aborted) for(const cell of [author,artist,status,year,finalNumber]) cell.textContent="Unavailable";
