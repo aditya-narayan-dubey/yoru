@@ -249,3 +249,41 @@ byId("quick").onsubmit=e=>{
 // Series metadata loads independently so chapters remain usable if ratings fail.
 let profileRequest;
 details.addEventListener("close",()=>profileRequest?.abort());
+
+function suggest(book,links=[]) {
+  const box=byId("related");
+  box.replaceChildren();
+  const seen=new Set([book.dex,book.id,staffCovers[book.id]?.split("/")[2]]);
+  const rows=[];
+  function add(item,reason) {
+    if(seen.has(item.dex) || seen.has(item.id) || rows.length>=4) return;
+    seen.add(item.dex);
+    seen.add(item.id);
+    rows.push({item,reason});
+  }
+  for(const link of links) {
+    if(link.type!=="manga" || !link.attributes || !["safe","suggestive"].includes(link.attributes.contentRating)) continue;
+    const match=library.find(b=>b.dex===link.id);
+    const attr=link.attributes;
+    const title=attr.title.en || attr.altTitles?.find(t=>t.en)?.en || Object.values(attr.title)[0];
+    add(match || {id:link.id,dex:link.id,title,genres:attr.tags.filter(t=>t.attributes.group==="genre").map(t=>t.attributes.name.en)},(link.related||"related").replaceAll("_"," "));
+  }
+  const similar=catalog.map(item=>({item,shared:item.genres.filter(g=>book.genres.includes(g))}))
+    .filter(entry=>entry.shared.length).sort((a,b)=>b.shared.length-a.shared.length);
+  for(const {item,shared} of similar) {
+    if(rows.length===4) break;
+    add(item,"Similar · "+shared[0]);
+  }
+  byId("suggestions").hidden=!rows.length;
+  for(const {item,reason} of rows) {
+    const button=document.createElement("button");
+    const meta=document.createElement("em");
+    meta.textContent=reason;
+    button.append(meta,item.title);
+    button.onclick=()=>{
+      history.replaceState({book:item},"","#series/"+encodeURIComponent(keyFor(item)));
+      showDetails(item);
+    };
+    box.append(button);
+  }
+}
