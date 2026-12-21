@@ -283,7 +283,7 @@ function suggest(book,links=[]) {
     meta.textContent=reason;
     button.append(meta,item.title);
     button.onclick=()=>{
-      history.replaceState({book:item},"","#series/"+encodeURIComponent(keyFor(item)));
+      history.replaceState({book:item,fromYoru:history.state?.fromYoru},"","#series/"+encodeURIComponent(keyFor(item)));
       showDetails(item);
     };
     box.append(button);
