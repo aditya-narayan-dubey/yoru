@@ -81,7 +81,7 @@ function chapterList(id,name,offset=0,previous=[]) {
       order.textContent=reverse ? "Lowest first" : "Highest first";
       order.onclick=()=>{reverse=!reverse;render();};
       choices.replaceChildren();
-      notice.textContent = name+" · "+(list.length ? list.length+" chapters loaded" : "No readable chapters loaded");
+      notice.textContent = name+" · "+(list.length ? list.length+" chapters loaded" : "No English pages hosted for this edition");
       let saved;
       try { saved=JSON.parse(localStorage.getItem(key)); } catch {}
       const index=list.findIndex(row=>row.id===saved?.id);
