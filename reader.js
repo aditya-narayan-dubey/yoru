@@ -42,4 +42,17 @@ function openReader() {
 
 byId("read").onclick = openReader;
 byId("close").onclick = () => reader.close();
+byId("prev").onclick = () => showPage(position - 1);
+byId("next").onclick = () => {
+  if (position + 1 < pages.length) showPage(position + 1);
+  else {
+    showPage(0);
+    reader.close();
+  }
+};
+reader.onkeydown = event => {
+  if (event.key === "ArrowLeft") showPage(position - 1);
+  if (event.key === "ArrowRight") showPage(position + 1);
+};
+
 updateButton();
