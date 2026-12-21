@@ -78,3 +78,9 @@ Shelves, reader progress, history and theme are local to the same browser profil
 A fresh home visit shows one recommendation per tab session. The default pick leads the safe-rated MangaDex follower chart for series added in the last 90 days. If that feed fails, the label identifies an all-time or staff pick. Direct series links and visits where you start interacting before the data arrives skip the popup.
 
 Press Escape, click outside, or select Maybe later to dismiss. Use Show featured pick under Ranking to reopen it. Rankings show seven all-time picks by default and expand to ten. On narrow screens the chart follows the trending covers. Desktop quick search filters the local catalog by title.
+
+## Series information
+
+Open a title or choose a MangaDex edition to see its author, artist, year, publication status, final chapter number and community average where available. The final chapter number is publisher metadata as recorded on MangaDex. Gaps, extras and different editions mean it can differ from the count of readable English chapters in the loaded list.
+
+Search loaded English chapters by exact number or part of the chapter title. Use Load more chapters to include further results. Highest first changes the displayed order only. Reader navigation stays in ascending order. Related entries use MangaDex relationships. Suggestions marked Similar share genres with the selected title.
