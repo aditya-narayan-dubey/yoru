@@ -67,3 +67,6 @@ button:hover:not(:disabled) { border-color:var(--accent) }
  #details header button,#collection header button { padding:9px 12px }
 }
 @media(prefers-reduced-motion:reduce){ #topbar img {animation:none} .art img,button {transition:none} }
+
+/* Spotlight and chart */
+body { width:min(94%,1440px) }
