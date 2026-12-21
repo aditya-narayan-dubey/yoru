@@ -72,14 +72,23 @@ function chapterList(id,name,offset=0,previous=[]) {
     const list = [...unique.values()];
     const more = result.data.length && offset+result.data.length < Math.min(result.total,10000);
     const key = "progress-"+id;
+    const search=byId("chapterQuery");
     function render() {
+      byId("chapterTools").hidden=!list.length;
+      search.oninput=render;
       choices.replaceChildren();
       notice.textContent = name+" · "+(list.length ? list.length+" chapters loaded" : "No readable chapters loaded");
       let saved;
       try { saved=JSON.parse(localStorage.getItem(key)); } catch {}
       const index=list.findIndex(row=>row.id===saved?.id);
       if(index>=0) option("Continue · Ch. "+list[index].attributes.chapter+" · Page "+(saved.page+1),()=>read(index,saved.page),true);
-      list.forEach(({attributes:a},i)=>option("Ch. "+(a.chapter || "Extra")+"  "+(a.title || ""),()=>read(i)));
+      const term=search.value.trim().toLowerCase();
+      const matches=list.map((row,i)=>({a:row.attributes,i})).filter(({a})=>
+        !term || (/^\d+(\.\d+)?$/.test(term) ? a.chapter===term :
+        (a.title||"").toLowerCase().includes(term)));
+      if(term) notice.textContent=matches.length+" matches in "+list.length+" loaded chapters";
+      for(const {a,i} of matches) option("Ch. "+(a.chapter || "Extra")+"  "+(a.title || ""),()=>read(i));
+      choices.scrollTop=0;
       if(more) option("Load more chapters",()=>chapterList(id,name,offset+result.data.length,rows));
       option("Refresh list",()=>chapterList(id,name));
     }
