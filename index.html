@@ -6,6 +6,7 @@
   <title>Yoru</title>
   <link rel="stylesheet" href="style.css">
   <script src="reader.js" defer></script>
+  <script src="catalog.js" defer></script>
   <script src="discover.js" defer></script>
   <script src="chapters.js" defer></script>
   <script src="home.js" defer></script>
@@ -40,6 +41,11 @@
   </form>
   <p id="status" role="status"></p>
   <div id="grid"></div>
+  <nav id="pager" aria-label="Catalog pages">
+    <button id="earlier">← Previous</button>
+    <select id="pageNumber" aria-label="Jump to catalog page"></select>
+    <button id="later">Next →</button>
+  </nav>
   <main>
     <section>
       <small id="tag">ORIGINAL SHORT &nbsp; / &nbsp; 01</small>
