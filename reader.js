@@ -147,6 +147,23 @@ function resize(value) {
 byId("smaller").onclick=()=>resize(zoom-25);
 byId("larger").onclick=()=>resize(zoom+25);
 byId("scale").onclick=()=>resize(100);
+byId("full").hidden=!document.fullscreenEnabled;
+let ownsFullscreen=false;
+byId("full").onclick=async()=>{
+  try {
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else { await document.documentElement.requestFullscreen(); ownsFullscreen=true; }
+  } catch { byId("full").textContent="Unavailable"; }
+};
+document.addEventListener("fullscreenchange",()=>{
+  byId("full").textContent=document.fullscreenElement ? "Exit fullscreen" : "Fullscreen";
+  if(!document.fullscreenElement) ownsFullscreen=false;
+});
+reader.addEventListener("close",()=>{
+  strip.replaceChildren();
+  preload=[];
+  if(ownsFullscreen && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+});
 // Object URLs let the browser display local images without uploading them.
 byId("add").onclick = () => byId("files").click();
 byId("files").onchange = event => {
