@@ -70,3 +70,6 @@ button:hover:not(:disabled) { border-color:var(--accent) }
 
 /* Spotlight and chart */
 body { width:min(94%,1440px) }
+#quick { margin-left:auto }
+#quick input { width:clamp(135px,17vw,255px); padding:10px 16px; border-radius:24px; font-size:14px }
+#theme { margin-left:0 }
