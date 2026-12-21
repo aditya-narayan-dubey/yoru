@@ -73,3 +73,5 @@ body { width:min(94%,1440px) }
 #quick { margin-left:auto }
 #quick input { width:clamp(135px,17vw,255px); padding:10px 16px; border-radius:24px; font-size:14px }
 #theme { margin-left:0 }
+#front { display:grid; grid-template-columns:minmax(0,1fr) minmax(290px,25%); gap:28px; align-items:start }
+.primary { min-width:0 }
