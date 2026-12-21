@@ -200,8 +200,8 @@ view.ontouchstart=e=>{startY=atEnd()?e.touches[0].clientY:null;};
 view.ontouchend=e=>{if(startY!==null && startY-e.changedTouches[0].clientY>36) onward();};
 // Object URLs let the browser display local images without uploading them.
 byId("add").onclick = () => byId("files").click();
-byId("files").onchange = event => {
-  const files = Array.from(event.target.files);
+byId("files").onchange = async event => {
+  let files = Array.from(event.target.files);
   if (!files.length) return;
   files.sort((a,b) => a.name.localeCompare(b.name, "en", {numeric:true}));
   if (!demo) pages.forEach(url => URL.revokeObjectURL(url));
