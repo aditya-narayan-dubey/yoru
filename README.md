@@ -88,3 +88,5 @@ Search loaded English chapters by exact number or part of the chapter title. Use
 ## Chapter availability
 
 Open a series to check its English edition. Counts are based on non-external MangaDex entries with listed pages, deduplicated by chapter number. Card badges appear after checking an edition during this visit. Complete means that whole numbers from 1 to the reported final chapter appear in the loaded feed for a completed edition. Missing ranges use that same numbering convention. Individual image servers may still fail. Load more before relying on a partial feed.
+
+When MangaDex identifies colored or monochrome counterparts, Yoru checks their first feed page. Search other editions also returns title matches, which may include unrelated works. External chapter links open only when selected. The provider controls availability, subscriptions and region restrictions.
