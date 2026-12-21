@@ -30,3 +30,11 @@ Persistent personal library, scheduled release checks from permitted feeds. This
 Run index.html with Live Server. Type to filter ten built-in titles. Search online requests up to 20 manga from Jikan, including cover URLs. This sends your query to Jikan and loads remote artwork from the image provider. Genre filters apply to the current list. Select a title for in-app details and local reading. Stars save bookmarks in this browser. Catalog entries do not include chapters.
 
 Try editing the picks array in discover.js. Each row contains a MyAnimeList ID, title and comma-separated genres. renderBooks filters the list and renderCard creates each title button and star.
+
+## Online chapters on Windows
+
+Open the project folder in VS Code. In PowerShell run `node server.mjs` using Node 24 and visit http://127.0.0.1:3210 in your browser. Stop with Ctrl+C. Live Server supports local reading only.
+
+Select Naruto → Naruto (Official Colored) → Chapter 1. For other titles use Find editions and check the edition name. English chapters come from MangaDex. Availability varies, some chapters may be missing and external-only listings are excluded. Next chapter advances through the loaded list, which can skip gaps. Load more to include later chapters. Reopen the edition to continue from a saved page in this browser. Load more again if your saved chapter is beyond the first batch.
+
+The local server forwards catalog and chapter requests to MangaDex. The local server relays images from MangaDex for this reader. No chapter files are added to this repository. Review source terms and permissions before publishing a hosted version.
