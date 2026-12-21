@@ -245,3 +245,7 @@ byId("quick").onsubmit=e=>{
   byId("discover").scrollIntoView();
   query.focus({preventScroll:true});
 };
+
+// Series metadata loads independently so chapters remain usable if ratings fail.
+let profileRequest;
+details.addEventListener("close",()=>profileRequest?.abort());
