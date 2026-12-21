@@ -85,3 +85,22 @@ async function latest() {
     byId("stamp").textContent="Couldn’t refresh releases. Check your connection and try again.";
   } finally { button.disabled=false; }
 }
+
+function rememberEdition(s) {
+  const last={title:s.name,dex:s.edition,id:s.edition,genres:[],number:s.number,page:s.page+1};
+  try {localStorage.setItem("lastEdition",JSON.stringify(last));} catch {}
+  showLast(last);
+}
+function showLast(last) {
+  if(!last?.dex) return;
+  const button=byId("continue");
+  button.hidden=false;
+  button.textContent="Continue reading  /  "+last.title+"  ·  Ch. "+last.number+"  ·  Page "+last.page+"  →";
+  button.onclick=()=>showDetails(last);
+}
+try {showLast(JSON.parse(localStorage.getItem("lastEdition")));} catch {}
+spotlight();
+loadTrending();
+byId("refresh").onclick=latest;
+latest();
+setInterval(latest,30*60*1000);
