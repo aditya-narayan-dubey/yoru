@@ -206,6 +206,7 @@ renderBooks();
 
 const details = byId("details");
 function showDetails(book) {
+  if(details.open) history.replaceState({book,fromYoru:history.state?.fromYoru},"","#series/"+encodeURIComponent(keyFor(book)));
   prepareChapters(book);
   fillProfile(book);
   byId("series").textContent = book.title;
