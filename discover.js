@@ -129,6 +129,7 @@ renderBooks();
 
 const details = byId("details");
 function showDetails(book) {
+  prepareChapters(book);
   byId("series").textContent = book.title;
   byId("tags").textContent = book.genres.join(" · ");
   byId("summary").textContent = book.summary || (book.id === 11
