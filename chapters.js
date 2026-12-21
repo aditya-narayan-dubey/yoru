@@ -103,7 +103,7 @@ function chapterList(id,name,offset=0,previous=[]) {
         if(!chapter.data.length || !baseUrl.startsWith("https://")) throw Error();
         session={key,name,edition:id,id:row.id,number:row.attributes.chapter,render,
           urls,
-          next:i+1<list.length ? ()=>read(i+1) : null};
+          next:adjacent(row,list[i+1]) ? ()=>read(i+1) : null};
         openReader(page);
       });
       option("Back to chapters",()=>{currentRequest.abort();render();});
