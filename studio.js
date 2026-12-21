@@ -229,3 +229,9 @@ async function rankings() {
   }
   byId("expand").hidden=rows.length<=7;
 }
+byId("expand").onclick=()=>{
+  const more=byId("leaders").classList.toggle("expanded");
+  byId("expand").textContent=more?"Show less":"Top 10";
+  byId("expand").setAttribute("aria-expanded",more);
+};
+rankings();
