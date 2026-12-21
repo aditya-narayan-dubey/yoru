@@ -81,8 +81,7 @@ function chapterList(id,name,offset=0,previous=[]) {
         session={key,name,edition:id,id:row.id,number:row.attributes.chapter,render,
           urls,
           next:i+1<list.length ? ()=>read(i+1) : null};
-        drawOnline(page<session.urls.length ? page : 0);
-        reader.showModal();
+        openReader(page);
       });
       option("Back to chapters",()=>{currentRequest.abort();render();});
     }
@@ -91,36 +90,10 @@ function chapterList(id,name,offset=0,previous=[]) {
 }
 details.addEventListener("close",()=>currentRequest?.abort());
 
-function drawOnline(page) {
-  const s=session;
-  if (!s.urls[page]) return;
-  s.page=page;
-  byId("caption").textContent="";
-  byId("counter").textContent="Ch. "+(s.number || "Extra")+" · "+(page+1)+" / "+s.urls.length;
-  byId("prev").disabled=page===0;
-  byId("next").textContent=page+1<s.urls.length ? "Next →" : s.next ? "Next chapter" : "Chapters";
-  byId("page").alt="Page "+(page+1);
-  byId("page").onerror=()=>byId("caption").textContent="Image unavailable. Reopen this chapter to retry.";
-  byId("page").src=s.urls[page];
-  // Let the browser reuse the next page for five minutes.
-  if (s.urls[page+1] && !navigator.connection?.saveData) {
-    s.preload = new Image();
-    s.preload.fetchPriority = "low";
-    s.preload.src = s.urls[page+1];
-  }
-  rememberEdition(s);
-  try {localStorage.setItem(s.key,JSON.stringify({id:s.id,page}));} catch {}
-}
-function advance() {
-  if(session.page+1<session.urls.length) return drawOnline(session.page+1);
-  session.advance=true;
-  reader.close();
-}
 reader.addEventListener("close",()=>{
   if(!session) return;
   const old=session;
   session=null;
-  byId("page").onerror=null;
   if(old.advance && old.next) old.next();
   else old.render();
 });

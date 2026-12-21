@@ -51,10 +51,26 @@
   </main>
   <p>Open JPG, PNG or WebP pages together to read them in filename order. Your files stay on this device and close when you reload.</p>
   <footer>Series details open here • Online search via Jikan</footer>
-  <dialog aria-label="Page reader">
-    <header><b id="counter" aria-live="polite"></b><button id="close">Close ×</button></header>
-    <article><img id="page" alt=""><p id="caption"></p></article>
-    <nav><button id="prev">← Previous</button><button id="next">Next →</button></nav>
+  <dialog id="viewer" aria-label="Page reader">
+    <header>
+      <b id="counter" aria-live="polite"></b>
+      <select id="layout" aria-label="Reading mode">
+        <option value="single">Single</option><option value="double">Double</option><option value="scroll">Scroll</option>
+      </select>
+      <button id="rtl" aria-pressed="false" title="Right to left">RTL</button>
+      <button id="smaller" aria-label="Zoom out">−</button>
+      <button id="scale" title="Reset zoom">100%</button>
+      <button id="larger" aria-label="Zoom in">+</button>
+      <button id="full">Fullscreen</button>
+      <button id="close">Close ×</button>
+    </header>
+    <div id="viewport" tabindex="0" aria-label="Reading area"><div id="strip"></div></div>
+    <nav>
+      <button id="prev">Previous</button>
+      <input type="range" id="jump" aria-label="Page" min="1" value="1">
+      <button id="next">Next</button>
+    </nav>
+    <label id="autoLabel"><input type="checkbox" id="auto"> Auto next chapter on scroll</label>
   </dialog>
   <dialog id="details" aria-labelledby="series">
     <header><small>SERIES DETAILS</small><button id="back">Close ×</button></header>

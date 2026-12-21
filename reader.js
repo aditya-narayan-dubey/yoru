@@ -20,43 +20,126 @@ function updateButton() {
   byId("read").textContent = position ? "Continue on page " + (position + 1) + " →" : "Start reading →";
 }
 
-function showPage(index) {
-  if (session) return drawOnline(index);
-  if (!pages[index]) return;
-  position = index;
-  byId("page").src = pages[index];
-  byId("page").alt = "Page " + (index + 1);
-  byId("caption").textContent = demo ? captions[index] : "";
-  byId("counter").textContent = (index + 1) + " / " + pages.length;
-  byId("prev").disabled = index === 0;
-  byId("next").textContent = index === pages.length - 1 ? "Finish ✓" : "Next →";
-  if (demo) {
-    try { localStorage.setItem("samplePage", index); } catch {}
-  }
-  updateButton();
+// All three sources use the same zero-based page index.
+const view = byId("viewport");
+const strip = byId("strip");
+const layout = byId("layout");
+const jump = byId("jump");
+let current = 0, zoom = 100, rtl = false, preload = [];
+const sources = () => session ? session.urls : pages;
+const spread = () => layout.value === "double" ? 2 : 1;
+const scrolling = () => layout.value === "scroll";
+
+try {
+  const prefs = JSON.parse(localStorage.getItem("readerPrefs"));
+  if (["single","double","scroll"].includes(prefs.mode)) layout.value=prefs.mode;
+  rtl=!!prefs.rtl;
+  byId("auto").checked=!!prefs.auto;
+} catch {}
+
+function savePrefs() {
+  try {
+    localStorage.setItem("readerPrefs",JSON.stringify({mode:layout.value,rtl,auto:byId("auto").checked}));
+  } catch {}
 }
 
-function openReader() {
-  showPage(position);
+function progress(index) {
+  current=index;
+  const count=sources().length;
+  const last=Math.min(index+spread(),count);
+  const range=last>index+1 ? (index+1)+"–"+last : index+1;
+  byId("counter").textContent=(session ? "Ch. "+(session.number || "Extra")+" · " : "")+range+" / "+count;
+  jump.max=count;
+  jump.value=index+1;
+  jump.disabled=count===1;
+  byId("prev").disabled=index===0;
+  byId("next").textContent=last<count ? "Next" : !session ? "Finish" : session.next ? "Next chapter" : "Chapters";
+  if(session) {
+    session.page=index;
+    rememberEdition(session);
+    try {localStorage.setItem(session.key,JSON.stringify({id:session.id,page:index}));} catch {}
+  } else {
+    position=index;
+    if(demo) try {localStorage.setItem("samplePage",index);} catch {}
+    updateButton();
+  }
+  // Keep a small look-ahead window for page turns.
+  preload=[];
+  if(session && !scrolling() && !navigator.connection?.saveData) {
+    for(const url of session.urls.slice(last,last+2)){
+      const img=new Image();
+      img.fetchPriority="low";
+      img.src=url;
+      preload.push(img);
+    }
+  }
+}
+
+function makePage(index) {
+  const frame=document.createElement("figure");
+  const image=new Image();
+  image.alt="Page "+(index+1);
+  image.decoding="async";
+  if(scrolling() && Math.abs(index-current)>1) image.loading="lazy";
+  image.onerror=()=>{
+    const retry=document.createElement("button");
+    retry.textContent="Retry page "+(index+1);
+    retry.onclick=()=>frame.replaceWith(makePage(index));
+    frame.replaceChildren(retry);
+  };
+  image.src=sources()[index];
+  frame.append(image);
+  if(!session && demo) {
+    const caption=document.createElement("figcaption");
+    caption.textContent=captions[index];
+    frame.append(caption);
+  }
+  return frame;
+}
+
+function go(index, rebuild=false) {
+  if(!sources()[index]) return;
+  progress(index);
+  strip.className=layout.value;
+  strip.style.width=zoom+"%";
+  strip.style.setProperty("--fit",zoom*0.74+"dvh");
+  strip.style.setProperty("--limit",zoom*9+"px");
+  strip.style.flexDirection=rtl && !scrolling() ? "row-reverse" : "";
+  byId("rtl").setAttribute("aria-pressed",rtl);
+  reader.querySelector("nav").dir=rtl ? "rtl" : "ltr";
+  byId("autoLabel").hidden=!(scrolling() && session?.next);
+  byId("scale").textContent=zoom+"%";
+  byId("smaller").disabled=zoom<=50;
+  byId("larger").disabled=zoom>=250;
+  if(scrolling()) {
+    if(rebuild) strip.replaceChildren(...sources().map((_,i)=>makePage(i)));
+    view.scrollTop=strip.children[index].offsetTop;
+  } else {
+    strip.replaceChildren(...sources().slice(index,index+spread()).map((_,i)=>makePage(index+i)));
+    view.scrollTop=0;
+  }
+  view.scrollLeft=rtl ? view.scrollWidth : 0;
+}
+
+function openReader(page=position) {
   reader.showModal();
+  go(sources()[page] ? page : 0,true);
+}
+function nextPage() {
+  if(current+spread()<sources().length) return go(current+spread());
+  if(session) session.advance=true;
+  else progress(0);
+  reader.close();
 }
 
-byId("read").onclick = openReader;
-byId("close").onclick = () => reader.close();
-byId("prev").onclick = () => showPage((session ? session.page : position) - 1);
-byId("next").onclick = () => {
-  if (session) return advance();
-  if (position + 1 < pages.length) showPage(position + 1);
-  else {
-    showPage(0);
-    reader.close();
-  }
-};
-reader.onkeydown = event => {
-  if (event.key === "ArrowLeft") showPage((session ? session.page : position) - 1);
-  if (event.key === "ArrowRight") session ? advance() : showPage(position + 1);
-};
-
+byId("read").onclick=()=>openReader();
+byId("close").onclick=()=>reader.close();
+byId("prev").onclick=()=>go(Math.max(0,current-spread()));
+byId("next").onclick=nextPage;
+jump.oninput=()=>go(Number(jump.value)-1);
+layout.onchange=()=>{ savePrefs(); go(current,true); };
+byId("auto").onchange=savePrefs;
+byId("rtl").onclick=()=>{ rtl=!rtl; savePrefs(); go(current); };
 // Object URLs let the browser display local images without uploading them.
 byId("add").onclick = () => byId("files").click();
 byId("files").onchange = event => {
