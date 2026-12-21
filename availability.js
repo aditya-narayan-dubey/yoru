@@ -18,3 +18,23 @@ function adjacent(a,b) {
   if(!/^\d+(\.\d+)?$/.test(from)||!/^\d+(\.\d+)?$/.test(to)) return false;
   return +to>+from && +to<=Math.floor(+from)+1;
 }
+
+function displayCoverage(id) {
+  const summary=summaries.get(id);
+  if(!summary) return;
+  const {list,more,rows}=summary;
+  const meta=profiles.get(id);
+  const numbers=[...new Set(list.map(r=>Number(r.attributes.chapter)).filter(n=>Number.isInteger(n)&&n>0))].sort((a,b)=>a-b);
+  const gaps=[];
+  let last=0;
+  function missing(start,end) {
+    if(end>=start) gaps.push(start===end?String(start):start+"–"+end);
+  }
+  for(const n of numbers) {missing(last+1,n-1); last=n;}
+  const final=Number(meta?.lastChapter);
+  if(!more && Number.isInteger(final)) missing(last+1,final);
+  const state=more?"More to check":!list.length?"Unavailable":gaps.length?"Partial":
+    meta?.status==="completed" && final>0 && final===last?"Complete":"Available";
+  const label=state+" · "+list.length+" English";
+  availability.set(id,label);
+}
