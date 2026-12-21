@@ -44,4 +44,35 @@ function displayCoverage(id) {
   const coverage=byId("coverage");
   coverage.textContent=label+" in Yoru"+(gaps.length?" · Missing Ch. "+gaps.slice(0,10).join(", ")+(gaps.length>10?" …":""):"");
   if(more) coverage.append(" · Load more for the full list.");
+  const outlets=byId("outlets");
+  outlets.replaceChildren();
+  const groups=new Map();
+  for(const {attributes:a} of rows) {
+    if(!a.externalUrl || a.isUnavailable) continue;
+    try {
+      const url=new URL(a.externalUrl);
+      if(url.protocol!=="https:" || url.username || url.password) continue;
+      const host=url.hostname.replace(/^www\./,"");
+      if(!groups.has(host)) groups.set(host,[]);
+      groups.get(host).push({url,chapter:a.chapter});
+    } catch {}
+  }
+  if(groups.size) {
+    outlets.textContent="External listings · Open in a new tab. Access may require payment or sign-in.";
+    for(const [host,links] of groups) {
+      const group=document.createElement("details");
+      const heading=document.createElement("summary");
+      heading.textContent=host+" · "+links.length+" links";
+      group.append(heading);
+      for(const entry of links){
+        const link=document.createElement("a");
+        link.href=entry.url.href;
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+        link.textContent="Ch. "+(entry.chapter || "Extra")+" ↗";
+        group.append(link);
+      }
+      outlets.append(group);
+    }
+  }
 }
