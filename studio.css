@@ -127,3 +127,7 @@ body { width:min(94%,1440px) }
 #facts div:last-child dd,#related em { color:var(--accent) }
 #chapterTools:not([hidden]) { display:flex; gap:8px; margin:16px 0 }
 #chapterQuery { flex:1; min-width:0 }
+#suggestions { padding:0; margin:24px 0 }
+#related { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px }
+#related button { padding:14px; border-radius:14px; text-align:left; font:600 14px/1.35 system-ui; overflow-wrap:anywhere }
+#related em { display:block; font:12px system-ui; margin-bottom:6px }
