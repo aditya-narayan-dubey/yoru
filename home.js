@@ -55,3 +55,33 @@ async function loadTrending() {
   paintRail();
   spotlight();
 }
+
+async function latest() {
+  const button=byId("refresh");
+  if(button.disabled) return;
+  button.disabled=true;
+  byId("stamp").textContent="Checking MangaDex…";
+  try {
+    const rows=await getRows("latest");
+    const list=new Map();
+    for(const row of rows) {
+      const a=row.attributes;
+      const manga=row.relationships.find(r=>r.type==="manga");
+      if(!manga?.attributes || list.has(manga.id) || a.externalUrl || a.isUnavailable || !a.pages) continue;
+      const book=series(manga);
+      const entry=document.createElement("button");
+      entry.textContent=book.title;
+      const number=document.createElement("span");
+      number.textContent="Ch. "+(a.chapter || "Extra");
+      entry.append(number);
+      entry.onclick=()=>showDetails(book);
+      list.set(book.id,entry);
+      if(list.size===6) break;
+    }
+    if(!list.size) throw Error();
+    byId("updates").replaceChildren(...list.values());
+    byId("stamp").textContent="English · Checked "+new Date().toLocaleTimeString()+" · Refreshes every 30 minutes";
+  } catch {
+    byId("stamp").textContent="Couldn’t refresh releases. Check your connection and try again.";
+  } finally { button.disabled=false; }
+}
