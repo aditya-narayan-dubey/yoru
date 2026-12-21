@@ -169,7 +169,7 @@ byId("saved").onclick = () => {
 };
 
 // Only submitting the form sends the search term to Jikan.
-document.querySelector("form").onsubmit = async event => {
+byId("query").form.onsubmit = async event => {
   event.preventDefault();
   pageIndex=0;
   request?.abort();
