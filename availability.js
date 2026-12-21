@@ -11,3 +11,10 @@ function cardStatus(book,card) {
   badge.textContent=availability.get(id)||"";
   card.append(badge);
 }
+
+function adjacent(a,b) {
+  if(!a || !b) return false;
+  const from=a.attributes.chapter, to=b.attributes.chapter;
+  if(!/^\d+(\.\d+)?$/.test(from)||!/^\d+(\.\d+)?$/.test(to)) return false;
+  return +to>+from && +to<=Math.floor(+from)+1;
+}
