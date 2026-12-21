@@ -43,4 +43,12 @@ The local server forwards catalog and chapter requests to MangaDex. The local se
 
 Use Node 24 with `node server.mjs` and visit http://127.0.0.1:3210. The spotlight arrow cycles through featured series. Trending ranks safe-rated MangaDex entries added in the last 90 days by total followers. If unavailable, the label identifies all-time rankings or offline picks. Release rows open the series chapter list. These show up to six distinct series from the latest 30 safe-rated English entries with available pages. The open tab checks every 30 minutes or on Refresh. There is no background job when closed.
 
-Continue reading opens the last edition. Select Continue in its chapter list to resume. Page images may be cached privately in the browser for five minutes. One extra page is fetched ahead unless the browser signals data saver mode. Cover images can be cached for one day. Local files still stay on your device.
+Continue reading opens the last edition. Select Continue in its chapter list to resume. Page images may be cached privately in the browser for five minutes. Up to two extra pages are fetched ahead in Single and Double modes unless the browser signals data saver mode. Cover images can be cached for one day. Local files still stay on your device.
+
+## v0.5 reading controls
+
+- Single shows one page. Double pairs the current page with the next. Use RTL to put the first page on the right and reverse the arrow keys and progress slider.
+- Scroll stacks a chapter vertically. Enable Auto next chapter in an online chapter and scroll down once more at the bottom to open the next loaded chapter. The next available chapter can skip missing numbers. Leave this off to advance manually.
+- Drag the page slider to jump. Use − and + for 50–250% zoom. Select the percentage to reset. Fullscreen appears in supported browsers.
+- Reading mode, RTL and automatic advancement are saved in this browser. Online progress is kept per edition. The sample and local files also support all three layouts.
+- Scroll uses lazy image loading. Single and Double request up to two upcoming pages unless the browser signals data saver mode. This may use extra bandwidth.
