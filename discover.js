@@ -82,3 +82,16 @@ function renderCard(book) {
   grid.append(card);
 }
 
+genre.onchange = renderBooks;
+query.oninput = () => {
+  request?.abort();
+  books = picks;
+  message = "Staff picks";
+  renderBooks();
+};
+byId("saved").onclick = () => {
+  savedOnly = !savedOnly;
+  query.value = genre.value = "";
+  query.oninput();
+};
+
