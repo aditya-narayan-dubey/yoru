@@ -8,20 +8,27 @@
   <script src="reader.js" defer></script>
   <script src="discover.js" defer></script>
   <script src="chapters.js" defer></script>
+  <script src="home.js" defer></script>
 </head>
 <body>
-  <header><strong aria-hidden="true">☾</strong><button id="add">＋ Open pages</button></header>
+  <header><strong aria-hidden="true">☾</strong><a href="#query">Discover</a><a href="#updates">Releases</a><button id="add">＋ Open pages</button></header>
   <input hidden id="files" type="file" multiple accept="image/png,image/jpeg,image/webp">
-  <main>
-    <section>
-      <small id="tag">ORIGINAL SHORT &nbsp; / &nbsp; 01</small>
-      <h1 id="title">Last Train<br>to Dawn</h1>
-      <p id="description">A silent station. A train that only comes once a century. Three moments before sunrise.</p>
-      <button id="read">Start reading →</button>
-    </section>
-    <img src="night.svg" alt="A train crossing a mountain bridge under a coral moon">
-  </main>
-  <p>Open JPG, PNG or WebP pages together to read them in filename order. Your files stay on this device and close when you reload.</p>
+  <div id="hero">
+    <div class="intro">
+      <small id="label">SPOTLIGHT / 01</small>
+      <h1 id="featured">Naruto</h1>
+      <p id="pitch"></p>
+      <button id="browse">View chapters →</button>
+      <button id="rotate" aria-label="Next featured manga">›</button>
+    </div>
+    <img id="poster" alt="">
+  </div>
+  <button id="continue" hidden></button>
+  <div class="bar"><h2>Trending</h2><small id="rank">NEW SERIES · MOST FOLLOWED</small></div>
+  <div class="rail" id="trends"></div>
+  <div class="bar"><h2>Latest releases</h2><button id="refresh">Refresh ↻</button></div>
+  <p id="stamp" role="status"></p>
+  <div id="updates"></div>
   <div class="bar">
     <h2>Discover</h2>
     <button id="saved" aria-pressed="false">My bookmarks</button>
@@ -33,6 +40,16 @@
   </form>
   <p id="status" role="status"></p>
   <div id="grid"></div>
+  <main>
+    <section>
+      <small id="tag">ORIGINAL SHORT &nbsp; / &nbsp; 01</small>
+      <h2 id="title">Last Train<br>to Dawn</h2>
+      <p id="description">A silent station. A train that only comes once a century. Three moments before sunrise.</p>
+      <button id="read">Start reading →</button>
+    </section>
+    <img src="night.svg" alt="A train crossing a mountain bridge under a coral moon">
+  </main>
+  <p>Open JPG, PNG or WebP pages together to read them in filename order. Your files stay on this device and close when you reload.</p>
   <footer>Series details open here • Online search via Jikan</footer>
   <dialog aria-label="Page reader">
     <header><b id="counter" aria-live="polite"></b><button id="close">Close ×</button></header>
