@@ -28,3 +28,5 @@ Persistent personal library, scheduled release checks from permitted feeds. This
 ## Discover
 
 Run index.html with Live Server. Type to filter ten built-in titles. Search online requests up to 20 manga from Jikan, including cover URLs. This sends your query to Jikan and loads remote artwork from the image provider. Genre filters apply to the current list. Select a title for its MyAnimeList listing. Stars save bookmarks in this browser. Catalog entries do not include chapters.
+
+Try editing the picks array in discover.js. Each row contains a MyAnimeList ID, title and comma-separated genres. renderBooks filters the list and renderCard creates each link and star.
