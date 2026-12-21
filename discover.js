@@ -52,11 +52,10 @@ function renderBooks() {
 function renderCard(book) {
   const card = document.createElement("div");
   card.className = "card";
-  const link = document.createElement("a");
-  link.href = "https://myanimelist.net/manga/" + book.id;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  const art = document.createElement("div");
+  const link = document.createElement("button");
+  link.className = "seriesButton";
+  link.onclick = () => showDetails(book);
+  const art = document.createElement("span");
   art.className = "art";
   art.textContent = book.title;
   art.style.setProperty("--hue", book.id * 53 % 360);

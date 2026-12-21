@@ -34,8 +34,8 @@ input,select { background:#202028; color:white; border:1px solid #464650; paddin
 #search, [aria-pressed=true] { background:#7932bf }
 #grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(165px,1fr)); gap:25px 16px }
 .card { position:relative; min-width:0 }
-.card a { color:inherit; font-weight:bold; text-decoration:none; line-height:1.35 }
-.card a:hover,footer { color:#ceabff }
+.seriesButton { color:inherit; font-weight:bold; text-decoration:none; line-height:1.35 }
+.seriesButton:hover,footer { color:#ceabff }
 .card p { font-size:13px; margin:5px 0 }
 .art { box-sizing:border-box; padding:10px; aspect-ratio: 2/3; display:grid; place-items:center; overflow:hidden; border-radius:14px; margin-bottom:12px; background:linear-gradient(145deg,hsl(var(--hue) 56% 43%),#171523 80%); font:bold 25px Georgia; text-align:center; overflow-wrap:anywhere }
 .art:has(img) { padding:0 }
@@ -47,5 +47,6 @@ input,select { background:#202028; color:white; border:1px solid #464650; paddin
   .bar>* { flex-grow:1 }
   h2 { font-size:28px }
 }
+.seriesButton { padding:0; background:transparent; border:none; width:100%; text-align:left; font-size:16px }
 #details { width:min(80%,520px); padding:0 24px 28px; background:#202028 }
 #details h2 { margin:6px 0 16px }
