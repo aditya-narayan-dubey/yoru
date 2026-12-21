@@ -37,6 +37,7 @@ function prepareChapters(book) {
     return;
   }
   notice.textContent = "Choose an edition to see available chapters.";
+  if (book.dex) { chapterList(book.dex,book.title); return; }
   if (book.id === 11) option("Naruto (Official Colored)",()=>chapterList("a787b10a-02d0-46c0-8236-0d01d69ad4a3","Naruto (Official Colored)"));
   function find() {
     load("find?title="+encodeURIComponent(book.title),find,({data})=>{
@@ -77,7 +78,7 @@ function chapterList(id,name,offset=0,previous=[]) {
       const row=list[i];
       load("pages?id="+row.id,()=>read(i,page),({baseUrl,chapter,urls})=>{
         if(!chapter.data.length || !baseUrl.startsWith("https://")) throw Error();
-        session={key,id:row.id,number:row.attributes.chapter,render,
+        session={key,name,edition:id,id:row.id,number:row.attributes.chapter,render,
           urls,
           next:i+1<list.length ? ()=>read(i+1) : null};
         drawOnline(page<session.urls.length ? page : 0);
@@ -101,6 +102,13 @@ function drawOnline(page) {
   byId("page").alt="Page "+(page+1);
   byId("page").onerror=()=>byId("caption").textContent="Image unavailable. Reopen this chapter to retry.";
   byId("page").src=s.urls[page];
+  // Let the browser reuse the next page for five minutes.
+  if (s.urls[page+1] && !navigator.connection?.saveData) {
+    s.preload = new Image();
+    s.preload.fetchPriority = "low";
+    s.preload.src = s.urls[page+1];
+  }
+  rememberEdition(s);
   try {localStorage.setItem(s.key,JSON.stringify({id:s.id,page}));} catch {}
 }
 function advance() {
