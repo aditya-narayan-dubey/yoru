@@ -21,6 +21,7 @@ function updateButton() {
 }
 
 function showPage(index) {
+  if (session) return drawOnline(index);
   if (!pages[index]) return;
   position = index;
   byId("page").src = pages[index];
@@ -42,8 +43,9 @@ function openReader() {
 
 byId("read").onclick = openReader;
 byId("close").onclick = () => reader.close();
-byId("prev").onclick = () => showPage(position - 1);
+byId("prev").onclick = () => showPage((session ? session.page : position) - 1);
 byId("next").onclick = () => {
+  if (session) return advance();
   if (position + 1 < pages.length) showPage(position + 1);
   else {
     showPage(0);
@@ -51,8 +53,8 @@ byId("next").onclick = () => {
   }
 };
 reader.onkeydown = event => {
-  if (event.key === "ArrowLeft") showPage(position - 1);
-  if (event.key === "ArrowRight") showPage(position + 1);
+  if (event.key === "ArrowLeft") showPage((session ? session.page : position) - 1);
+  if (event.key === "ArrowRight") session ? advance() : showPage(position + 1);
 };
 
 // Object URLs let the browser display local images without uploading them.
