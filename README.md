@@ -23,4 +23,8 @@ The three SVG files are original sample illustrations.
 
 ## Roadmap
 
-Persistent personal library, catalog search, and scheduled release checks from permitted feeds. This version has no account system or automatic chapter downloads.
+Persistent personal library, scheduled release checks from permitted feeds. This version has no account system or automatic chapter downloads.
+
+## Discover
+
+Run index.html with Live Server. Type to filter ten built-in titles. Search online requests up to 20 manga from Jikan, including cover URLs. This sends your query to Jikan and loads remote artwork from the image provider. Genre filters apply to the current list. Select a title for its MyAnimeList listing. Stars save bookmarks in this browser. Catalog entries do not include chapters.
