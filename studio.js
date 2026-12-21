@@ -330,7 +330,7 @@ function requestProfile(id,book) {
     status.textContent=a.status || "Unknown";
     year.textContent=a.year || "Unknown";
     finalNumber.textContent=a.lastChapter ? "Ch. "+a.lastChapter : "Unlisted";
-    byId("summary").textContent=a.description?.en || book.summary || "";
+    byId("summary").textContent=(a.description?.en || book.summary || "").split(/\*\*Links:?\*\*/i)[0].trim();
     const info=series(data);
     byId("tags").textContent=info.genres.join(" · ");
     if(info.cover) {
