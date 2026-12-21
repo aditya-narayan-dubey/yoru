@@ -43,6 +43,7 @@ function prepareChapters(book) {
   }
   notice.textContent = "Choose an edition to see available chapters.";
   if (book.dex) { chapterList(book.dex,book.title); return; }
+  if(known && book.id!==11) option("View English chapters",()=>chapterList(known,book.title));
   if (book.id === 11) option("Naruto (Official Colored)",()=>chapterList("a787b10a-02d0-46c0-8236-0d01d69ad4a3","Naruto (Official Colored)"));
   function find() {
     load("find?title="+encodeURIComponent(book.title),find,({data})=>{
