@@ -37,4 +37,7 @@ function displayCoverage(id) {
     meta?.status==="completed" && final>0 && final===last?"Complete":"Available";
   const label=state+" · "+list.length+" English";
   availability.set(id,label);
+  document.querySelectorAll(".card[data-edition]").forEach(card=>{
+    if(card.dataset.edition===id) card.querySelector(".availability").textContent=label;
+  });
 }
