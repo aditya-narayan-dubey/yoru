@@ -63,9 +63,9 @@ function prepareChapters(book) {
 function chapterList(id,name,offset=0,previous=[]) {
   const retry = ()=>chapterList(id,name,offset,previous);
   load("feed?id="+id+"&offset="+offset,retry,result=>{
-    const rows = previous.concat(result.data.filter(({attributes:a})=>!a.externalUrl && !a.isUnavailable && a.pages>0));
+    const rows = previous.concat(result.data);
     const unique = new Map();
-    for (const row of rows) {
+    for (const row of rows.filter(readable)) {
       const key = row.attributes.chapter || row.id;
       if (!unique.has(key)) unique.set(key, row);
     }
