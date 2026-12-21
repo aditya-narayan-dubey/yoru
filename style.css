@@ -127,3 +127,9 @@ body:has(#viewer[open]) { overflow:hidden }
  #viewer #close { position:absolute; right:8px; top:1px; min-height:28px }
  #viewer header { row-gap:12px }
 }
+
+#pager[hidden] { display:none }
+#pager { gap:8px; justify-content:center }
+#query { scroll-margin-top:20px }
+#pager>* { padding:11px 14px }
+@media(max-width:450px){ #pager>* {font-size:12px; padding:10px 7px} }
