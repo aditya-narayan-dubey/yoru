@@ -125,3 +125,5 @@ body { width:min(94%,1440px) }
 #facts dd { margin:0; font:600 14px system-ui; overflow-wrap:anywhere }
 #facts div:nth-child(3) dd,#related em { text-transform:capitalize }
 #facts div:last-child dd,#related em { color:var(--accent) }
+#chapterTools:not([hidden]) { display:flex; gap:8px; margin:16px 0 }
+#chapterQuery { flex:1; min-width:0 }
