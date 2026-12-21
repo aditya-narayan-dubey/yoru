@@ -183,6 +183,21 @@ view.onscroll=()=>{
   while(index+1<strip.children.length && strip.children[index+1].offsetTop<=mark) index++;
   if(index!==current) progress(index);
 };
+function atEnd(){
+  return scrolling() && session?.next && byId("auto").checked &&
+    view.scrollTop+view.clientHeight>=view.scrollHeight-2 &&
+    strip.lastElementChild?.querySelector("img")?.naturalWidth;
+}
+// Require a further downward gesture at the end, so loading cannot skip a page.
+function onward(){
+  if(!atEnd()) return;
+  progress(sources().length-1);
+  nextPage();
+}
+view.addEventListener("wheel",e=>{if(e.deltaY>0) onward();},{passive:true});
+let startY;
+view.ontouchstart=e=>{startY=atEnd()?e.touches[0].clientY:null;};
+view.ontouchend=e=>{if(startY!==null && startY-e.changedTouches[0].clientY>36) onward();};
 // Object URLs let the browser display local images without uploading them.
 byId("add").onclick = () => byId("files").click();
 byId("files").onchange = event => {
