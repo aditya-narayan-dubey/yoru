@@ -10,30 +10,45 @@
   <script src="discover.js" defer></script>
   <script src="chapters.js" defer></script>
   <script src="home.js" defer></script>
+  <link rel="icon" href="moon.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
 </head>
 <body>
-  <header><strong aria-hidden="true">☾</strong><a href="#query">Discover</a><a href="#updates">Releases</a><button id="add">＋ Open pages</button></header>
+  <header id="topbar">
+    <a href="#hero" aria-label="Home"><img src="moon.svg" width="39" height="39" alt=""></a>
+    <a href="#discover">Discover</a><a href="#releases">Releases</a>
+    <button id="shelf">Library</button><button id="recent">History</button>
+    <select aria-label="Color theme" id="theme"><option>Violet</option><option>Ocean</option><option>Crimson</option><option>AMOLED</option></select>
+    <button id="add">＋ Open pages</button>
+  </header>
   <input hidden id="files" type="file" multiple accept="image/png,image/jpeg,image/webp">
-  <div id="hero">
+  <div id="hero"><img id="scene" alt="">
     <div class="intro">
       <small id="label">SPOTLIGHT / 01</small>
       <h1 id="featured">Naruto</h1>
       <p id="pitch"></p>
-      <button id="browse">View chapters →</button>
+      <div id="chips"></div><button id="browse">View chapters →</button>
       <button id="rotate" aria-label="Next featured manga">›</button>
     </div>
-    <img id="poster" alt="">
+    <div id="slides"></div><img id="poster" alt="">
   </div>
   <button id="continue" hidden></button>
   <div class="bar"><h2>Trending</h2><small id="rank">NEW SERIES · MOST FOLLOWED</small></div>
   <div class="rail" id="trends"></div>
-  <div class="bar"><h2>Latest releases</h2><button id="refresh">Refresh ↻</button></div>
+  <div class="bar"><h2 id="releases">Latest releases</h2><button id="refresh">Refresh ↻</button></div>
   <p id="stamp" role="status"></p>
   <div id="updates"></div>
   <div class="bar">
-    <h2>Discover</h2>
+    <h2 id="discover">Discover</h2>
     <button id="saved" aria-pressed="false">My bookmarks</button>
   </div>
+  <div id="formats" role="group" aria-label="Browse by format">
+    <button data-kind="all">All</button><button data-kind="ja">Manga</button>
+    <button data-kind="ko">Manhwa</button><button data-kind="zh">Manhua</button>
+    <button data-kind="new">New arrivals</button>
+  </div>
+  <p id="syncInfo" role="status">Checking for new titles…</p>
   <form class="bar">
     <input id="query" type="search" placeholder="Find a manga…" aria-label="Manga title" maxlength="100">
     <select id="genre" aria-label="Genre"></select>
@@ -80,9 +95,22 @@
   </dialog>
   <dialog id="details" aria-labelledby="series">
     <header><small>SERIES DETAILS</small><button id="back">Close ×</button></header>
-    <h2 id="series"></h2><small id="tags"></small><p id="summary"></p>
+    <div id="profile">
+      <img id="jacket" alt="">
+      <div><h2 id="series"></h2><small id="tags"></small>
+        <p id="summary"></p>
+        <label>My library <select id="state"><option value="">Choose shelf</option><option>Reading</option><option>Plan to read</option><option>Completed</option><option>On hold</option><option>Dropped</option></select></label>
+        <button id="favorite" aria-pressed="false">☆ Favorite</button>
+        <p id="saveNote" role="status"></p>
+      </div>
+    </div>
     <div id="online"><small>ENGLISH CHAPTERS · MANGADEX</small><p id="notice" role="status"></p><div id="choices"></div></div>
     <button id="import">Open local pages</button>
+  </dialog>
+  <dialog id="collection" aria-labelledby="collectionTitle">
+    <header><h2 id="collectionTitle">Library</h2><button id="dismiss">Close ×</button></header>
+    <select id="filterShelf" aria-label="Filter library"><option>All saved</option><option>Bookmarks</option><option>Favorites</option></select>
+    <div id="myBooks"></div>
   </dialog>
 </body>
 </html>
