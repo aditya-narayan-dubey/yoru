@@ -16,6 +16,7 @@ function series(item) {
 function spotlight() {
   const options=[naruto,...trending.slice(0,4)];
   const book=options[slide%options.length];
+  decorateHero(book,options);
   byId("label").textContent="SPOTLIGHT  /  0"+(slide+1);
   byId("featured").textContent=book.title;
   byId("pitch").textContent=book.summary || book.genres.join(" · ");
@@ -90,6 +91,7 @@ function rememberEdition(s) {
   const last={title:s.name,dex:s.edition,id:s.edition,genres:[],number:s.number,page:s.page+1};
   try {localStorage.setItem("lastEdition",JSON.stringify(last));} catch {}
   showLast(last);
+  logReading(last);
 }
 function showLast(last) {
   if(!last?.dex) return;
@@ -99,8 +101,6 @@ function showLast(last) {
   button.onclick=()=>showDetails(last);
 }
 try {showLast(JSON.parse(localStorage.getItem("lastEdition")));} catch {}
-spotlight();
-loadTrending();
 byId("refresh").onclick=latest;
 latest();
 setInterval(latest,30*60*1000);
