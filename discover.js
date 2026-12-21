@@ -28,11 +28,26 @@ const picks = [
   id, title, genres: tags.split(","),
 }));
 
-const library = [...picks, ...catalog];
+const bundled = [...picks, ...catalog];
+let library = bundled;
+let kind = "all";
+const formats = [...byId("formats").querySelectorAll("button")];
+const labels = {all:"All titles",ja:"Manga",ko:"Manhwa",zh:"Manhua",new:"New arrivals"};
+function inFormat(book, key) {
+  return key==="all" || (key==="new" ? book.fresh : (book.lang || "ja")===key);
+}
+for(const button of formats) {
+  button.onclick=()=>{
+    kind=button.dataset.kind;
+    savedOnly=false;
+    query.value=genre.value="";
+    query.oninput();
+  };
+}
 const pageSize = 25;
 let pageIndex = 0;
 let books = library;
-const catalogLabel = "Popular manga";
+const catalogLabel = "Catalog";
 const normalizeTitle = text => text.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
 let bookmarks = [];
 let savedOnly = false;
@@ -48,7 +63,15 @@ const genre = byId("genre");
 const grid = byId("grid");
 
 function renderBooks() {
-  const source = savedOnly ? bookmarks : books;
+  const local = !savedOnly && books===library;
+  const source = savedOnly ? bookmarks : local ? library.filter(b=>inFormat(b,kind)) : books;
+  for(const button of formats) {
+    const key=button.dataset.kind;
+    button.setAttribute("aria-pressed", local && key===kind);
+    const badge=document.createElement("span");
+    badge.textContent=library.filter(b=>inFormat(b,key)).length.toLocaleString("en-US");
+    button.replaceChildren(labels[key],badge);
+  }
   const previous = genre.value;
   const genres = new Set(source.flatMap(book => book.genres));
   genre.replaceChildren(new Option("All genres", ""));
@@ -69,7 +92,7 @@ function renderBooks() {
   const end = Math.min(start + pageSize, matches.length);
   const result = matches.length ? (start+1)+"–"+end+" of "+matches.length.toLocaleString("en-US")
     : savedOnly ? "No matches. Use ☆ to save a title." : "No matches. Try another title or genre.";
-  byId("status").textContent = (savedOnly ? "Bookmarks" : message) + " · " + result;
+  byId("status").textContent = (savedOnly ? "Bookmarks" : local && message===catalogLabel ? labels[kind] : message) + " · " + result;
   byId("pager").hidden = count < 2;
   byId("earlier").disabled = pageIndex === 0;
   byId("later").disabled = pageIndex + 1 >= count;
@@ -183,6 +206,7 @@ renderBooks();
 const details = byId("details");
 function showDetails(book) {
   prepareChapters(book);
+  fillProfile(book);
   byId("series").textContent = book.title;
   byId("tags").textContent = book.genres.join(" · ");
   byId("summary").textContent = book.summary || (book.id === 11
@@ -195,3 +219,39 @@ byId("import").onclick = () => {
   details.close();
   byId("files").click();
 };
+
+// Fetch only catalog metadata. Existing cards and bookmarks keep their IDs.
+let lastCheck=0;
+async function syncCatalog() {
+  let delay=60000;
+  try {
+    const response=await fetch("/updates");
+    if(!response.ok) throw Error();
+    const data=await response.json();
+    if(data.busy) delay=4000;
+    if(data.checked!==lastCheck || (!lastCheck && data.titles.length)) {
+      const ids=new Set(bundled.flatMap(b=>[b.id,b.dex]));
+      const names=new Set(bundled.map(b=>normalizeTitle(b.title)));
+      const extra=[];
+      for(const item of data.titles) {
+        const name=normalizeTitle(item.title);
+        if(ids.has(item.id)||ids.has(item.dex)||names.has(name)) continue;
+        ids.add(item.id);
+        ids.add(item.dex);
+        names.add(name);
+        extra.push({...item,fresh:true});
+      }
+      const local=books===library;
+      library=[...bundled,...extra];
+      if(local) books=library;
+      lastCheck=data.checked;
+      renderBooks();
+    }
+    byId("syncInfo").textContent=data.busy ? "Checking for new titles…" :
+      (data.failed.length ? "Some sources unavailable · " : "")+"Last check "+new Date(data.checked).toLocaleTimeString()+" · Every 30 minutes";
+  } catch {
+    byId("syncInfo").textContent="Updates unavailable. Start node server.mjs to sync.";
+  }
+  setTimeout(syncCatalog,delay);
+}
+syncCatalog();
