@@ -51,3 +51,8 @@ input,select { background:#202028; color:white; border:1px solid #464650; paddin
 #details { width:min(80%,520px); padding:0 24px 28px; background:#202028 }
 #details h2 { margin:6px 0 16px }
 #import { background:#7932bf }
+#online { border-block:1px solid #474250; padding:20px 0; margin:18px 0 }
+#choices { display:grid; gap:6px; max-height:34vh; overflow:auto }
+#choices button { text-align:left; border-radius:10px; line-height:1.4 }
+#choices .resume { background:#7932bf }
+#counter { font-size:14px; max-width:58% }
