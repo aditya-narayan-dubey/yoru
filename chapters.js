@@ -28,3 +28,24 @@ async function load(path, retry, display) {
     option("Retry",retry);
   }
 }
+
+function prepareChapters(book) {
+  currentRequest?.abort();
+  choices.replaceChildren();
+  if (location.origin !== "http://127.0.0.1:3210") {
+    notice.textContent = "Run node server.mjs and open http://127.0.0.1:3210 for online chapters.";
+    return;
+  }
+  notice.textContent = "Choose an edition to see available chapters.";
+  if (book.id === 11) option("Naruto (Official Colored)",()=>chapterList("a787b10a-02d0-46c0-8236-0d01d69ad4a3","Naruto (Official Colored)"));
+  function find() {
+    load("find?title="+encodeURIComponent(book.title),find,({data})=>{
+      notice.textContent = data.length ? "Select a matching edition" : "No editions found.";
+      for (const item of data) {
+        const name = item.attributes.title.en || Object.values(item.attributes.title)[0];
+        option(name,()=>chapterList(item.id,name));
+      }
+    });
+  }
+  option("Find editions on MangaDex",find);
+}
