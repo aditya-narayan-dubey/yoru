@@ -1,0 +1,9 @@
+.env*
+node_modules/
+private/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.cbz
+*.pdf
