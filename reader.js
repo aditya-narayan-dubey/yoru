@@ -214,6 +214,10 @@ byId("files").onchange = async event => {
     box.showModal();
     return;
   }
+  if(/\.(cbz|zip)$/i.test(files[0].name)){
+    try { files=await archivePages(files[0]); }
+    catch(error) { return alert("Cannot open archive. "+error.message); }
+  }
   files.sort((a,b) => a.name.localeCompare(b.name, "en", {numeric:true}));
   if (!demo) pages.forEach(url => URL.revokeObjectURL(url));
   pages = files.map(file => URL.createObjectURL(file));
