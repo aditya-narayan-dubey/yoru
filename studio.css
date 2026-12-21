@@ -79,3 +79,5 @@ body { width:min(94%,1440px) }
 #charts h2 { margin:0; font-size:26px }
 #expand { background:none; color:var(--accent); padding:5px 0; border:none }
 #basis { display:block; font-size:10px; color:#c1bbcf; margin:10px 0 15px }
+#leaders button { display:flex; text-align:left; align-items:center; width:100%; gap:12px; background:none; border:none; border-bottom:1px solid #ffffff15; border-radius:0; padding:13px 0; font:650 14px/1.35 system-ui }
+#leaders button:hover { color:var(--accent); transform:translateX(3px) }
