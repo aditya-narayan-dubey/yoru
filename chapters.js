@@ -61,6 +61,7 @@ function prepareChapters(book) {
 }
 
 function chapterList(id,name,offset=0,previous=[]) {
+  byId("coverage").dataset.id=id;
   const retry = ()=>chapterList(id,name,offset,previous);
   load("feed?id="+id+"&offset="+offset,retry,result=>{
     const rows = previous.concat(result.data);
