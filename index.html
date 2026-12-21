@@ -125,5 +125,16 @@
     <select id="filterShelf" aria-label="Filter library"><option>All saved</option><option>Bookmarks</option><option>Favorites</option></select>
     <div id="myBooks"></div>
   </dialog>
+  <dialog id="hot" aria-labelledby="hotTitle">
+    <button id="skip" aria-label="Close recommendation" autofocus>×</button>
+    <img id="hotCover" alt="">
+    <div class="hotText">
+      <small id="hotTag"></small>
+      <h2 id="hotTitle"></h2>
+      <p id="hotMeta"></p>
+      <button id="openPick">View chapters →</button>
+      <button id="laterPick">Maybe later</button>
+    </div>
+  </dialog>
 </body>
 </html>
