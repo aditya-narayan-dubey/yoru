@@ -88,3 +88,5 @@ body { width:min(94%,1440px) }
 #leaders span { overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden }
 #leaders em { display:block; color:#bcb6c7; font:12px system-ui; margin-top:5px }
 #again { width:100%; margin-top:18px; color:var(--accent); background:transparent }
+#hot { width:min(425px,90vw); max-height:90dvh; padding:0; color:white; border-radius:23px; background:var(--base); border:1px solid #ffffff38; box-shadow:0 24px 110px #000a }
+#hot::backdrop { background:#05040ad9; backdrop-filter:blur(5px) }
