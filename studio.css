@@ -81,3 +81,4 @@ body { width:min(94%,1440px) }
 #basis { display:block; font-size:10px; color:#c1bbcf; margin:10px 0 15px }
 #leaders button { display:flex; text-align:left; align-items:center; width:100%; gap:12px; background:none; border:none; border-bottom:1px solid #ffffff15; border-radius:0; padding:13px 0; font:650 14px/1.35 system-ui }
 #leaders button:hover { color:var(--accent); transform:translateX(3px) }
+#leaders:not(.expanded) button:nth-child(n+8) { display:none }
