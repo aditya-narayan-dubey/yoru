@@ -76,3 +76,19 @@ function displayCoverage(id) {
     }
   }
 }
+
+function alternateEditions(data,signal) {
+  const box=byId("editions");
+  box.replaceChildren();
+  for(const item of data.relationships.filter(r=>r.type==="manga" && ["monochrome","colored"].includes(r.related))) {
+    const name=item.attributes?.title?.en || item.related;
+    const button=document.createElement("button");
+    button.textContent="Checking "+name+" ("+item.related+")…";
+    button.onclick=()=>showDetails({id:item.id,dex:item.id,title:name,genres:[]});
+    box.append(button);
+    fetch("/feed?id="+item.id,{signal}).then(r=>r.json()).then(feed=>{
+      const count=new Set(feed.data.filter(readable).map(r=>r.attributes.chapter||r.id)).size;
+      button.textContent=name+" · "+item.related+" · "+count+(feed.total>feed.data.length?"+":"")+" in Yoru";
+    }).catch(()=>{button.textContent="Check "+name+" · "+item.related;});
+  }
+}
