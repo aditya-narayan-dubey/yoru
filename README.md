@@ -48,7 +48,7 @@ Continue reading opens the last edition. Select Continue in its chapter list to 
 ## v0.5 reading controls
 
 - Single shows one page. Double pairs the current page with the next. Use RTL to put the first page on the right and reverse the arrow keys and progress slider.
-- Scroll stacks a chapter vertically. Enable Auto next chapter in an online chapter and scroll down once more at the bottom to open the next loaded chapter. The next available chapter can skip missing numbers. Leave this off to advance manually.
+- Scroll stacks a chapter vertically. Enable Auto next chapter in an online chapter and scroll down once more at the bottom to open the next loaded chapter. Numbering gaps return you to the list. Leave this off to advance manually.
 - Drag the page slider to jump. Use − and + for 50–250% zoom. Select the percentage to reset. Fullscreen appears in supported browsers.
 - Reading mode, RTL and automatic advancement are saved in this browser. Online progress is kept per edition. The sample and local files also support all three layouts.
 - Scroll uses lazy image loading. Single and Double request up to two upcoming pages unless the browser signals data saver mode. This may use extra bandwidth.
