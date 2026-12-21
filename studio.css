@@ -119,3 +119,7 @@ body { width:min(94%,1440px) }
  #charts {padding:16px}
  #hot button:not(#skip) { padding:12px }
 }
+
+#facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 12px; margin:20px 0 }
+#facts dt { color:#bcb7ca; font:12px system-ui; margin-bottom:4px }
+#facts dd { margin:0; font:600 14px system-ui; overflow-wrap:anywhere }
