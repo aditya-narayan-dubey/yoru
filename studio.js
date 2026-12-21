@@ -42,7 +42,7 @@ function decorateHero(book,options) {
     [{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:350});
 }
 spotlight();
-loadTrending();
+loadTrending().then(offerPick);
 setInterval(()=>{
   if(!paused && !document.hidden && !document.querySelector("dialog[open],#hero:hover,#hero:focus-within") && trending.length)
     byId("rotate").click();
@@ -114,7 +114,6 @@ function routeSeries(){
   if(book && !details.open) showDetails(book);
 }
 window.addEventListener("popstate",routeSeries);
-routeSeries();
 
 for(const option of [...byId("state").options].slice(1)) filterShelf.add(option.cloneNode(true));
 function drawCollection() {
@@ -344,3 +343,4 @@ function requestProfile(id,book) {
     if(!controller.signal.aborted) rating.textContent=score ? "★ "+score.toFixed(2)+" / 10" : "Unrated";
   }).catch(()=>{if(!controller.signal.aborted) rating.textContent="Unavailable";});
 }
+routeSeries();
