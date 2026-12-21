@@ -40,4 +40,8 @@ function displayCoverage(id) {
   document.querySelectorAll(".card[data-edition]").forEach(card=>{
     if(card.dataset.edition===id) card.querySelector(".availability").textContent=label;
   });
+  if(byId("coverage").dataset.id!==id) return;
+  const coverage=byId("coverage");
+  coverage.textContent=label+" in Yoru"+(gaps.length?" · Missing Ch. "+gaps.slice(0,10).join(", ")+(gaps.length>10?" …":""):"");
+  if(more) coverage.append(" · Load more for the full list.");
 }
