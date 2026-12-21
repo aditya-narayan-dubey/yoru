@@ -168,3 +168,10 @@ byId("shelf").onclick=()=>openCollection(false);
 byId("recent").onclick=()=>openCollection(true);
 filterShelf.onchange=drawCollection;
 byId("dismiss").onclick=()=>collection.close();
+
+// A single recommendation on a fresh home visit. Never interrupt an active reader.
+const hot=byId("hot");
+let browsing=false;
+for(const event of ["keydown","pointerdown","wheel","touchstart"]) {
+  window.addEventListener(event,()=>{browsing=true;},{once:true,passive:true});
+}
