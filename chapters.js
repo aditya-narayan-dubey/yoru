@@ -32,6 +32,8 @@ async function load(path, retry, display) {
 
 function prepareChapters(book) {
   byId("chapterQuery").value="";
+  byId("coverage").dataset.id="";
+  for(const el of ["coverage","outlets","editions"]) byId(el).replaceChildren();
   const known=book.dex || staffCovers[book.id]?.split("/")[2] || library.find(b=>b.id===book.id)?.dex;
   requestProfile(known,book);
   byId("chapterTools").hidden=true;
