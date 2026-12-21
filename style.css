@@ -25,3 +25,10 @@ article p { margin:auto; font:italic 21px Georgia; color:white; padding-top:12px
   section { padding:25px }
   strong { font-size:21px }
 }
+
+/* Discovery shelf */
+.bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+h2 { font: bold 36px Georgia }
+input,select { background:#202028; color:white; border:1px solid #464650; padding:14px; border-radius:14px; font:inherit; min-width:0 }
+#query { flex:1 0 45% }
+#search, [aria-pressed=true] { background:#7932bf }
