@@ -195,3 +195,8 @@ function offerPick() {
   hot.showModal();
   try { sessionStorage.setItem("pickSeen","1"); } catch {}
 }
+byId("skip").onclick=byId("laterPick").onclick=()=>hot.close();
+hot.onclick=e=>{
+  const r=hot.getBoundingClientRect();
+  if(e.target===hot && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) hot.close();
+};
