@@ -1,0 +1,26 @@
+# Yoru
+
+A personal image reader built with plain HTML, CSS and JavaScript.
+
+## First run
+
+1. Download the ZIP and extract it. Keep all files together.
+2. Double-click index.html and choose **Start reading**.
+3. Use the arrow keys or buttons. Close the reader to pause. Finish resets the sample.
+4. Choose **Open pages** and select several JPG, PNG or WebP files together. Page 2 sorts before page 10. Reload to return to the sample.
+
+The app has no upload endpoint. Keep personal files outside the repository. Local selections last until reload. The sample uses browser storage where available, which can vary for local files.
+
+## First coding lesson
+
+Open the extracted folder in VS Code. Try one edit at a time, save, then refresh the browser.
+
+- **HTML** defines the content. In index.html change the words inside the h1 element. The br tag starts a new line.
+- **CSS** controls appearance. In style.css change --accent from #a855f7 to #89dfbe.
+- **JavaScript** responds to actions. In reader.js find the Next button handler. It calls showPage(position + 1). The first page has index 0, so the counter adds 1 for display. Try changing the first caption.
+
+The three SVG files are original sample illustrations.
+
+## Roadmap
+
+Persistent personal library, catalog search, and scheduled release checks from permitted feeds. This version has no account system or automatic chapter downloads.
