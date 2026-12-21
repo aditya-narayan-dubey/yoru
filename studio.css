@@ -93,3 +93,6 @@ body { width:min(94%,1440px) }
 #hotCover { width:100%; height:min(49dvh,480px); object-fit:cover; object-position:50% 26%; vertical-align:top; mask-image:linear-gradient(black 72%,transparent) }
 .hotText { padding:24px; text-align:center; position:relative }
 #hotCover:not([hidden])+.hotText { margin-top:-64px }
+#hotTag { background:var(--accent); color:#130d20; border-radius:6px; padding:7px 12px; letter-spacing:1px }
+#hotTitle { font-size:clamp(24px,3vw,33px); margin:19px 0 8px; overflow-wrap:anywhere; line-height:1.05 }
+#hotMeta { margin:0 auto 16px; font-size:14px }
