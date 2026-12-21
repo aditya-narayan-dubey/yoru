@@ -113,7 +113,7 @@ document.querySelector("form").onsubmit = async event => {
     if (!response.ok) throw Error();
     const {data} = await response.json();
     books = data.map(item => ({
-      id:item.mal_id, title:item.title_english || item.title,
+      summary:item.synopsis, id:item.mal_id, title:item.title_english || item.title,
       genres:item.genres.map(g => g.name), cover:item.images.jpg.image_url
     }));
     message = "Online results";
