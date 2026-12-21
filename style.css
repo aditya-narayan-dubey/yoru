@@ -47,3 +47,5 @@ input,select { background:#202028; color:white; border:1px solid #464650; paddin
   .bar>* { flex-grow:1 }
   h2 { font-size:28px }
 }
+#details { width:min(80%,520px); padding:0 24px 28px; background:#202028 }
+#details h2 { margin:6px 0 16px }
