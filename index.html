@@ -6,6 +6,7 @@
   <title>Yoru</title>
   <link rel="stylesheet" href="style.css">
   <script src="reader.js" defer></script>
+  <script src="discover.js" defer></script>
 </head>
 <body>
   <header><strong aria-hidden="true">☾</strong><button id="add">＋ Open pages</button></header>
@@ -19,8 +20,19 @@
     </section>
     <img src="night.svg" alt="A train crossing a mountain bridge under a coral moon">
   </main>
-  <footer>MY LIBRARY <span>01</span></footer>
   <p>Open JPG, PNG or WebP pages together to read them in filename order. Your files stay on this device and close when you reload.</p>
+  <div class="bar">
+    <h2>Discover</h2>
+    <button id="saved" aria-pressed="false">My bookmarks</button>
+  </div>
+  <form class="bar">
+    <input id="query" type="search" placeholder="Find a manga…" aria-label="Manga title" maxlength="100">
+    <select id="genre" aria-label="Genre"></select>
+    <button id="search">Search online</button>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="grid"></div>
+  <footer>Catalog links open MyAnimeList • Online search via Jikan</footer>
   <dialog aria-label="Page reader">
     <header><b id="counter" aria-live="polite"></b><button id="close">Close ×</button></header>
     <article><img id="page" alt=""><p id="caption"></p></article>
