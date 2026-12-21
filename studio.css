@@ -87,3 +87,4 @@ body { width:min(94%,1440px) }
 #leaders img { width:53px; height:76px; border-radius:6px; object-fit:cover }
 #leaders span { overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden }
 #leaders em { display:block; color:#bcb6c7; font:12px system-ui; margin-top:5px }
+#again { width:100%; margin-top:18px; color:var(--accent); background:transparent }
