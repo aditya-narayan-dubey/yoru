@@ -55,4 +55,22 @@ reader.onkeydown = event => {
   if (event.key === "ArrowRight") showPage(position + 1);
 };
 
+// Object URLs let the browser display local images without uploading them.
+byId("add").onclick = () => byId("files").click();
+byId("files").onchange = event => {
+  const files = Array.from(event.target.files);
+  if (!files.length) return;
+  files.sort((a,b) => a.name.localeCompare(b.name, "en", {numeric:true}));
+  if (!demo) pages.forEach(url => URL.revokeObjectURL(url));
+  pages = files.map(file => URL.createObjectURL(file));
+  demo = false;
+  position = 0;
+  byId("title").textContent = "Local pages";
+  byId("tag").textContent = "ON THIS DEVICE";
+  byId("description").textContent = files.length + " pages selected. Reload to return to the sample.";
+  document.querySelector("main img").src = pages[0];
+  document.querySelector("main img").alt = "First selected page";
+  event.target.value = "";
+  openReader();
+};
 updateButton();
