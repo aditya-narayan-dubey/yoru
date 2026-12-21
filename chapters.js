@@ -73,6 +73,8 @@ function chapterList(id,name,offset=0,previous=[]) {
     const list = [...unique.values()];
     const more = result.data.length && offset+result.data.length < Math.min(result.total,10000);
     const key = "progress-"+id;
+    summaries.set(id,{list,more,rows});
+    displayCoverage(id);
     const search=byId("chapterQuery");
     const order=byId("order");
     let reverse=false;
