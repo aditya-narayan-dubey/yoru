@@ -140,6 +140,13 @@ jump.oninput=()=>go(Number(jump.value)-1);
 layout.onchange=()=>{ savePrefs(); go(current,true); };
 byId("auto").onchange=savePrefs;
 byId("rtl").onclick=()=>{ rtl=!rtl; savePrefs(); go(current); };
+function resize(value) {
+  zoom=value;
+  go(current);
+}
+byId("smaller").onclick=()=>resize(zoom-25);
+byId("larger").onclick=()=>resize(zoom+25);
+byId("scale").onclick=()=>resize(100);
 // Object URLs let the browser display local images without uploading them.
 byId("add").onclick = () => byId("files").click();
 byId("files").onchange = event => {
