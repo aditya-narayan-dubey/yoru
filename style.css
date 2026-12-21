@@ -50,3 +50,4 @@ input,select { background:#202028; color:white; border:1px solid #464650; paddin
 .seriesButton { padding:0; background:transparent; border:none; width:100%; text-align:left; font-size:16px }
 #details { width:min(80%,520px); padding:0 24px 28px; background:#202028 }
 #details h2 { margin:6px 0 16px }
+#import { background:#7932bf }

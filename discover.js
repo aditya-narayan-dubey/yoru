@@ -137,3 +137,7 @@ function showDetails(book) {
   details.showModal();
 }
 byId("back").onclick = () => details.close();
+byId("import").onclick = () => {
+  details.close();
+  byId("files").click();
+};
