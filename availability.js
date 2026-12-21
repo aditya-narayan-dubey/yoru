@@ -92,3 +92,4 @@ function alternateEditions(data,signal) {
     }).catch(()=>{button.textContent="Check "+name+" · "+item.related;});
   }
 }
+function readable({attributes:a}) {return !a.externalUrl && !a.isUnavailable && a.pages>0;}
