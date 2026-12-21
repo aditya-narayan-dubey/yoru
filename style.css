@@ -120,3 +120,10 @@ body:has(#viewer[open]) { overflow:hidden }
 #strip.scroll img { aspect-ratio:auto 2/3 }
 #viewer #jump { flex:1; min-width:45px; padding:0; accent-color:#c18fff }
 #autoLabel { text-align:center; padding:6px; font-size:14px }
+@media(max-width:600px){
+ #viewer button,#viewer select { padding:7px 9px; font-size:12px }
+ #viewer #counter { width:100%; font-size:13px }
+ #viewer header { justify-content:center }
+ #viewer #close { position:absolute; right:8px; top:1px; min-height:28px }
+ #viewer header { row-gap:12px }
+}
