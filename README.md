@@ -72,3 +72,9 @@ Choose Violet, Ocean, Crimson or AMOLED in the sticky header. The spotlight cycl
 Open a series to choose a shelf or mark a favorite. Library also includes the existing star bookmarks. History keeps the most recent page for up to 60 online editions. Open an entry and select Continue in the chapter list. Older versions stored only the last edition for this list, so earlier sessions are not reconstructed.
 
 Shelves, reader progress, history and theme are local to the same browser profile and origin. Clearing site data removes them. Series links use the URL fragment. Entries outside the bundled catalog may require the same browser history to reopen.
+
+## Homepage spotlight
+
+A fresh home visit shows one recommendation per tab session. The default pick leads the safe-rated MangaDex follower chart for series added in the last 90 days. If that feed fails, the label identifies an all-time or staff pick. Direct series links and visits where you start interacting before the data arrives skip the popup.
+
+Press Escape, click outside, or select Maybe later to dismiss. Use Show featured pick under Ranking to reopen it. Rankings show seven all-time picks by default and expand to ten. On narrow screens the chart follows the trending covers. Desktop quick search filters the local catalog by title.
