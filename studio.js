@@ -175,3 +175,23 @@ let browsing=false;
 for(const event of ["keydown","pointerdown","wheel","touchstart"]) {
   window.addEventListener(event,()=>{browsing=true;},{once:true,passive:true});
 }
+function offerPick() {
+  const pick=trending[0];
+  if(!pick) return;
+  const rank=byId("rank").textContent;
+  const tag=rank.startsWith("ADDED") ? "TRENDING NOW · #1" :
+    rank.startsWith("OFFLINE") ? "STAFF PICK" : "MOST FOLLOWED · #1";
+  byId("hotTag").textContent=tag;
+  byId("hotTitle").textContent=pick.title;
+  byId("hotMeta").textContent=pick.genres.slice(0,3).join(" · ");
+  const cover=byId("hotCover");
+  cover.onerror=()=>cover.hidden=true;
+  cover.src=artFor(pick) || "night.svg";
+  byId("openPick").onclick=()=>{hot.close();showDetails(pick);};
+  byId("again").hidden=false;
+  byId("again").onclick=()=>hot.showModal();
+  if(location.hash || browsing || document.querySelector("dialog[open]") || scrollY>20) return;
+  try { if(sessionStorage.getItem("pickSeen")) return; } catch {}
+  hot.showModal();
+  try { sessionStorage.setItem("pickSeen","1"); } catch {}
+}
