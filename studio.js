@@ -95,7 +95,7 @@ function fillProfile(book) {
   details.scrollTop=0;
   document.title=book.title+" · Yoru";
   if(!location.hash.startsWith("#series/")) {
-    history.pushState({book},"","#series/"+encodeURIComponent(key));
+    history.pushState({book,fromYoru:true},"","#series/"+encodeURIComponent(key));
   }
 }
 details.addEventListener("close",()=>{
