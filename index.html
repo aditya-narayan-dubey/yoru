@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="reader.js" defer></script>
   <script src="discover.js" defer></script>
+  <script src="chapters.js" defer></script>
 </head>
 <body>
   <header><strong aria-hidden="true">☾</strong><button id="add">＋ Open pages</button></header>
@@ -41,7 +42,7 @@
   <dialog id="details" aria-labelledby="series">
     <header><small>SERIES DETAILS</small><button id="back">Close ×</button></header>
     <h2 id="series"></h2><small id="tags"></small><p id="summary"></p>
-    <p>Chapters aren’t included in this catalog. Select your own JPG, PNG or WebP pages to read here.</p>
+    <div id="online"><small>ENGLISH CHAPTERS · MANGADEX</small><p id="notice" role="status"></p><div id="choices"></div></div>
     <button id="import">Open local pages</button>
   </dialog>
 </body>
