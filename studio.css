@@ -99,3 +99,10 @@ body { width:min(94%,1440px) }
 #skip { position:absolute; z-index:1; top:13px; right:14px; background:#0b0a10e8; border:1px solid #ffffff60; width:40px; height:40px; padding:0; font-size:26px }
 #openPick { background:var(--accent); color:var(--ink) }
 #laterPick { background:none; border:0; color:#ccc5d5 }
+@media(min-width:761px){
+ #hero { min-height:clamp(295px,26vw,400px) }
+ #featured { font-size:clamp(38px,5vw,78px) }
+ #poster { margin-right:1%; width:30% }
+ .primary .bar { gap:6px }
+ #rank { font-size:10px }
+}
