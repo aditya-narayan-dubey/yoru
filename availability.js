@@ -93,3 +93,30 @@ function alternateEditions(data,signal) {
   }
 }
 function readable({attributes:a}) {return !a.externalUrl && !a.isUnavailable && a.pages>0;}
+
+async function archivePages(file) {
+  const limit=250*1024*1024;
+  if(file.size>limit) throw Error("Choose an archive under 250 MB.");
+  const pages=[];
+  let total=0;
+  const zip=new fflate.Unzip(entry=>{
+    const ext=entry.name.match(/\.(png|jpe?g|webp)$/i);
+    if(!ext || entry.name.includes("__MACOSX")) return;
+    if(pages.length>=1000) throw Error("Limit of 1,000 images per archive.");
+    const parts=[];
+    entry.ondata=(error,chunk,final)=>{
+      if(error) throw error;
+      total+=chunk.length;
+      if(total>limit) throw Error("Extracted images exceed 250 MB.");
+      parts.push(chunk.slice());
+      if(final) pages.push(new File(parts,entry.name,{type:"image/"+ext[1].toLowerCase().replace(/^jpg$/,"jpeg")}));
+    };
+    entry.start();
+  });
+  zip.register(fflate.UnzipInflate);
+  for(let i=0;i<file.size;i+=16384) {
+    zip.push(new Uint8Array(await file.slice(i,i+16384).arrayBuffer()),i+16384>=file.size);
+  }
+  if(!pages.length) throw Error("No JPG, PNG or WebP pages found.");
+  return pages;
+}
