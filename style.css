@@ -56,3 +56,44 @@ input,select { background:#202028; color:white; border:1px solid #464650; paddin
 #choices button { text-align:left; border-radius:10px; line-height:1.4 }
 #choices .resume { background:#7932bf }
 #counter { font-size:14px; max-width:58% }
+
+/* Home */
+body>header { gap:24px }
+body>header a { color:#e2dbee; text-decoration:none; font-size:14px }
+body>header button { margin-left:auto }
+#hero { display:flex; align-items:center; justify-content:space-around; position:relative; isolation:isolate; overflow:hidden; border-radius:24px; background:radial-gradient(circle at 78% 50%,#9746c1,#372252 38%,#1b1726 73%); padding:34px 5%; gap:5% }
+#hero:before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(115deg,transparent 0 14px,#ffffff06 15px 16px); z-index:-1 }
+.intro { width:58% }
+#hero small,#rank { color:#d4afff }
+#featured,#pitch { display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden }
+#featured { -webkit-line-clamp:2; font-size:clamp(36px,6vw,74px); line-height:1.06; margin:18px 0 }
+#pitch { -webkit-line-clamp:3; color:#ded5ec; max-width:45ch }
+#poster { width:27%; aspect-ratio: .72; object-fit:cover; transform:rotate(5deg); border-radius:9px; box-shadow:0 16px 28px #09031688 }
+#browse { background:#dcc1ff; color:#211531; border:none }
+#rotate { font-size:20px; padding:8px 16px; margin-left:6px }
+#continue { margin-top:18px; border-radius:12px; width:100%; background:#2b2138; color:#eedfff; text-align:left }
+.rail { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 64px)/5); gap:16px; overflow-x:auto; scrollbar-color:#66448b #1e1929; padding-bottom:12px; scroll-snap-type:x proximity }
+.rail .card { scroll-snap-align:start }
+.art { position:relative }
+.art img { position:absolute; inset:0 }
+#updates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+#updates button { display:flex; align-items:center; justify-content:space-between; gap:12px; border-radius:12px; text-align:left; line-height:1.5; background:#1c1923; overflow-wrap:anywhere }
+#updates span { color:#d3abff; white-space:nowrap }
+#stamp { margin-top:0; font-size:14px }
+main { max-height:340px }
+main section { padding:24px }
+main h2 { margin:10px 0 }
+main img { max-height:340px }
+@media(max-width:760px){
+ .rail { grid-auto-columns:40% }
+ #updates { grid-template-columns:1fr }
+ #hero { padding:24px 16px; display:block }
+ .intro { width:100% }
+ #featured { width:63%; font-size:32px }
+ #pitch { width:62%; font-size:14px }
+ #poster { position:absolute; width:30%; right:5%; top:20%; max-height:54% }
+ body>header { gap:12px }
+ body>header button { padding:10px; font-size:12px }
+ #rank { font-size:10px; letter-spacing:1px; margin-bottom:12px }
+ main { max-height:none }
+}
