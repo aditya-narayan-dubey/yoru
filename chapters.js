@@ -44,9 +44,7 @@ function prepareChapters(book) {
     return;
   }
   notice.textContent = "Choose an edition to see available chapters.";
-  if (book.dex) { chapterList(book.dex,book.title); return; }
-  if(known && book.id!==11) option("View English chapters",()=>chapterList(known,book.title));
-  if (book.id === 11) option("Naruto (Official Colored)",()=>chapterList("a787b10a-02d0-46c0-8236-0d01d69ad4a3","Naruto (Official Colored)"));
+  byId("editions").replaceChildren();
   function find() {
     load("find?title="+encodeURIComponent(book.title),find,({data})=>{
       byId("coverage").dataset.id="";
@@ -59,6 +57,12 @@ function prepareChapters(book) {
         });
       }
     });
+  }
+  byId("findOther").onclick=find;
+  byId("findOther").hidden=!known;
+  if(known) {
+    chapterList(known,book.id===11?"Naruto (Official Colored)":book.title);
+    return;
   }
   option("Find editions on MangaDex",find);
 }
@@ -75,9 +79,9 @@ function chapterList(id,name,offset=0,previous=[]) {
     }
     const list = [...unique.values()];
     const more = result.data.length && offset+result.data.length < Math.min(result.total,10000);
-    const key = "progress-"+id;
     summaries.set(id,{list,more,rows});
     displayCoverage(id);
+    const key = "progress-"+id;
     const search=byId("chapterQuery");
     const order=byId("order");
     let reverse=false;
