@@ -218,6 +218,8 @@ byId("files").onchange = async event => {
     try { files=await archivePages(files[0]); }
     catch(error) { return alert("Cannot open archive. "+error.message); }
   }
+  files=files.filter(f=>/\.(jpe?g|png|webp)$/i.test(f.name));
+  if(!files.length) return alert("Choose image pages, a CBZ, ZIP or PDF.");
   files.sort((a,b) => a.name.localeCompare(b.name, "en", {numeric:true}));
   if (!demo) pages.forEach(url => URL.revokeObjectURL(url));
   pages = files.map(file => URL.createObjectURL(file));
