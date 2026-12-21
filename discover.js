@@ -28,10 +28,15 @@ const picks = [
   id, title, genres: tags.split(","),
 }));
 
-let books = picks;
+const library = [...picks, ...catalog];
+const pageSize = 25;
+let pageIndex = 0;
+let books = library;
+const catalogLabel = "Popular manga";
+const normalizeTitle = text => text.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
 let bookmarks = [];
 let savedOnly = false;
-let message = "Staff picks";
+let message = catalogLabel;
 let request;
 try {
   bookmarks = JSON.parse(localStorage.getItem("yoru-books") || "[]");
@@ -50,17 +55,29 @@ function renderBooks() {
   for (const name of [...genres].sort()) genre.add(new Option(name,name));
   if (genres.has(previous)) genre.value = previous;
 
-  const term = query.value.trim().toLowerCase();
+  const term = normalizeTitle(query.value);
   const matches = source.filter(book =>
-    (source === books && books !== picks || book.title.toLowerCase().includes(term)) &&
+    (source === books && books !== library || !term || [book.title,...(book.aliases || [])].some(name=>normalizeTitle(name).includes(term))) &&
     (!genre.value || book.genres.includes(genre.value))
   );
   grid.replaceChildren();
   byId("saved").setAttribute("aria-pressed", savedOnly);
   byId("saved").textContent = savedOnly ? "← All titles" : "My bookmarks";
-  byId("status").textContent = (savedOnly ? "Bookmarks" : message) + " · " +
-    (matches.length || (savedOnly ? "No matches. Use ☆ to save a title." : "No matches. Try another title or genre."));
-  matches.forEach(book=>renderCard(book));
+  const count = Math.ceil(matches.length / pageSize);
+  pageIndex = Math.max(0, Math.min(pageIndex, count - 1));
+  const start = pageIndex * pageSize;
+  const end = Math.min(start + pageSize, matches.length);
+  const result = matches.length ? (start+1)+"–"+end+" of "+matches.length.toLocaleString("en-US")
+    : savedOnly ? "No matches. Use ☆ to save a title." : "No matches. Try another title or genre.";
+  byId("status").textContent = (savedOnly ? "Bookmarks" : message) + " · " + result;
+  byId("pager").hidden = count < 2;
+  byId("earlier").disabled = pageIndex === 0;
+  byId("later").disabled = pageIndex + 1 >= count;
+  const select = byId("pageNumber");
+  select.replaceChildren();
+  for (let n=0; n<count; n++) select.add(new Option("Page "+(n+1)+" / "+count,n));
+  select.value = pageIndex;
+  matches.slice(start,end).forEach(book=>renderCard(book));
 }
 
 function renderCard(book, shelf=grid) {
@@ -78,13 +95,16 @@ function renderCard(book, shelf=grid) {
   image.alt = "";
   image.onload = () => art.replaceChildren(image);
   const fallback = staffCovers[book.id];
-  if (book.cover && fallback && book.cover !== fallback) {
+  if (book.cover || fallback) {
+    image.loading = "lazy";
     image.onerror = () => {
       image.onerror = null;
-      image.src = fallback;
+      if (fallback && fallback !== book.cover) image.src = fallback;
+      else art.replaceChildren(book.title);
     };
+    image.src = book.cover || fallback;
+    art.replaceChildren(image);
   }
-  if (book.cover || fallback) image.src = book.cover || fallback;
   link.append(art, book.title);
   const tags = document.createElement("p");
   tags.textContent = book.genres.slice(0,2).join(" · ");
@@ -102,11 +122,21 @@ function renderCard(book, shelf=grid) {
   shelf.append(card);
 }
 
-genre.onchange = renderBooks;
+function turnCatalogPage(index) {
+  pageIndex = index;
+  renderBooks();
+  byId("query").scrollIntoView({block:"start"});
+  byId("grid").querySelector("button")?.focus({preventScroll:true});
+}
+byId("earlier").onclick = () => turnCatalogPage(pageIndex-1);
+byId("later").onclick = () => turnCatalogPage(pageIndex+1);
+byId("pageNumber").onchange = event => turnCatalogPage(Number(event.target.value));
+genre.onchange = () => { pageIndex=0; renderBooks(); };
 query.oninput = () => {
+  pageIndex=0;
   request?.abort();
-  books = picks;
-  message = "Staff picks";
+  books = library;
+  message = catalogLabel;
   renderBooks();
 };
 byId("saved").onclick = () => {
@@ -118,7 +148,9 @@ byId("saved").onclick = () => {
 // Only submitting the form sends the search term to Jikan.
 document.querySelector("form").onsubmit = async event => {
   event.preventDefault();
+  pageIndex=0;
   request?.abort();
+  if(!query.value.trim()) { savedOnly=false; query.oninput(); return; }
   savedOnly = false;
   genre.value = "";
   const controller = request = new AbortController();
@@ -139,8 +171,8 @@ document.querySelector("form").onsubmit = async event => {
     message = "Online results";
   } catch {
     if (controller.signal.aborted && controller.signal.reason !== "timeout") return;
-    books = picks;
-    message = "Online search unavailable. Showing matching staff picks";
+    books = library;
+    message = "Online search unavailable. Showing catalog matches";
   } finally {
     clearTimeout(timer);
   }
