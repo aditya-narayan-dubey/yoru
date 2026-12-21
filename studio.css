@@ -113,3 +113,9 @@ body { width:min(94%,1440px) }
  #topbar #add { font-size:12px; padding:9px }
  #quick { display:none }
 }
+@media(max-width:760px){
+ #topbar { gap:7px 11px }
+ #leaders { grid-template-columns:100% }
+ #charts {padding:16px}
+ #hot button:not(#skip) { padding:12px }
+}
