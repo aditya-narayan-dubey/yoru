@@ -145,3 +145,4 @@ body { width:min(94%,1440px) }
 #outlets summary { cursor:pointer; padding:10px 0 }
 #outlets a { display:inline-block; color:var(--accent); padding:9px }
 #pdfBox { width:92vw; height:92dvh }
+#pdfFrame { width:100%; height:calc(100% - 96px); border:0 }
