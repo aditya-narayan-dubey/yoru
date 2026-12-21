@@ -77,3 +77,5 @@ body { width:min(94%,1440px) }
 .primary { min-width:0 }
 #charts { scroll-margin-top:100px; padding:22px; border-radius:22px; background:color-mix(in srgb,var(--panel) 75%,var(--base)); border:1px solid #ffffff13 }
 #charts h2 { margin:0; font-size:26px }
+#expand { background:none; color:var(--accent); padding:5px 0; border:none }
+#basis { display:block; font-size:10px; color:#c1bbcf; margin:10px 0 15px }
