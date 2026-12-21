@@ -73,9 +73,13 @@ function chapterList(id,name,offset=0,previous=[]) {
     const more = result.data.length && offset+result.data.length < Math.min(result.total,10000);
     const key = "progress-"+id;
     const search=byId("chapterQuery");
+    const order=byId("order");
+    let reverse=false;
     function render() {
       byId("chapterTools").hidden=!list.length;
       search.oninput=render;
+      order.textContent=reverse ? "Lowest first" : "Highest first";
+      order.onclick=()=>{reverse=!reverse;render();};
       choices.replaceChildren();
       notice.textContent = name+" · "+(list.length ? list.length+" chapters loaded" : "No readable chapters loaded");
       let saved;
@@ -87,6 +91,7 @@ function chapterList(id,name,offset=0,previous=[]) {
         !term || (/^\d+(\.\d+)?$/.test(term) ? a.chapter===term :
         (a.title||"").toLowerCase().includes(term)));
       if(term) notice.textContent=matches.length+" matches in "+list.length+" loaded chapters";
+      if(reverse) matches.reverse();
       for(const {a,i} of matches) option("Ch. "+(a.chapter || "Extra")+"  "+(a.title || ""),()=>read(i));
       choices.scrollTop=0;
       if(more) option("Load more chapters",()=>chapterList(id,name,offset+result.data.length,rows));
