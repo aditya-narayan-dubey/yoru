@@ -75,3 +75,5 @@ body { width:min(94%,1440px) }
 #theme { margin-left:0 }
 #front { display:grid; grid-template-columns:minmax(0,1fr) minmax(290px,25%); gap:28px; align-items:start }
 .primary { min-width:0 }
+#charts { scroll-margin-top:100px; padding:22px; border-radius:22px; background:color-mix(in srgb,var(--panel) 75%,var(--base)); border:1px solid #ffffff13 }
+#charts h2 { margin:0; font-size:26px }
