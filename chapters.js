@@ -49,3 +49,43 @@ function prepareChapters(book) {
   }
   option("Find editions on MangaDex",find);
 }
+
+function chapterList(id,name,offset=0,previous=[]) {
+  const retry = ()=>chapterList(id,name,offset,previous);
+  load("feed?id="+id+"&offset="+offset,retry,result=>{
+    const rows = previous.concat(result.data.filter(({attributes:a})=>!a.externalUrl && !a.isUnavailable && a.pages>0));
+    const unique = new Map();
+    for (const row of rows) {
+      const key = row.attributes.chapter || row.id;
+      if (!unique.has(key)) unique.set(key, row);
+    }
+    const list = [...unique.values()];
+    const more = result.data.length && offset+result.data.length < Math.min(result.total,10000);
+    const key = "progress-"+id;
+    function render() {
+      choices.replaceChildren();
+      notice.textContent = name+" · "+(list.length ? list.length+" chapters loaded" : "No readable chapters loaded");
+      let saved;
+      try { saved=JSON.parse(localStorage.getItem(key)); } catch {}
+      const index=list.findIndex(row=>row.id===saved?.id);
+      if(index>=0) option("Continue · Ch. "+list[index].attributes.chapter+" · Page "+(saved.page+1),()=>read(index,saved.page),true);
+      list.forEach(({attributes:a},i)=>option("Ch. "+(a.chapter || "Extra")+"  "+(a.title || ""),()=>read(i)));
+      if(more) option("Load more chapters",()=>chapterList(id,name,offset+result.data.length,rows));
+      option("Refresh list",()=>chapterList(id,name));
+    }
+    function read(i,page=0) {
+      const row=list[i];
+      load("pages?id="+row.id,()=>read(i,page),({baseUrl,chapter,urls})=>{
+        if(!chapter.data.length || !baseUrl.startsWith("https://")) throw Error();
+        session={key,id:row.id,number:row.attributes.chapter,render,
+          urls,
+          next:i+1<list.length ? ()=>read(i+1) : null};
+        drawOnline(page<session.urls.length ? page : 0);
+        reader.showModal();
+      });
+      option("Back to chapters",()=>{currentRequest.abort();render();});
+    }
+    render();
+  });
+}
+details.addEventListener("close",()=>currentRequest?.abort());
