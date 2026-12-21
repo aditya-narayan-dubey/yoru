@@ -49,6 +49,8 @@ function prepareChapters(book) {
   if (book.id === 11) option("Naruto (Official Colored)",()=>chapterList("a787b10a-02d0-46c0-8236-0d01d69ad4a3","Naruto (Official Colored)"));
   function find() {
     load("find?title="+encodeURIComponent(book.title),find,({data})=>{
+      byId("coverage").dataset.id="";
+      for(const el of ["coverage","outlets","editions"]) byId(el).replaceChildren();
       notice.textContent = data.length ? "Select a matching edition" : "No editions found.";
       for (const item of data) {
         const name = item.attributes.title.en || Object.values(item.attributes.title)[0];
