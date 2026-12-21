@@ -26,3 +26,32 @@ function spotlight() {
   byId("rotate").hidden=options.length<2;
   byId("rotate").onclick=()=>{slide=(slide+1)%options.length;spotlight();};
 }
+
+async function getRows(route) {
+  const res=await fetch("/"+route,{signal:AbortSignal.timeout(18000)});
+  if(!res.ok) throw Error();
+  const {data}=await res.json();
+  if(!data?.length) throw Error();
+  return data;
+}
+function paintRail() {
+  byId("trends").replaceChildren();
+  trending.forEach(book=>renderCard(book,byId("trends")));
+}
+document.addEventListener("stars",paintRail);
+async function loadTrending() {
+  try {
+    trending=(await getRows("trending")).map(series);
+    byId("rank").textContent="ADDED IN 90 DAYS · MOST FOLLOWED";
+  } catch {
+    try {
+      trending=(await getRows("popular")).map(series);
+      byId("rank").textContent="MOST FOLLOWED · ALL TIME";
+    } catch {
+      byId("rank").textContent="OFFLINE · STAFF PICKS";
+      trending=[naruto,...picks.filter(b=>b.id!==11)];
+    }
+  }
+  paintRail();
+  spotlight();
+}
