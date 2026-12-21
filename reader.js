@@ -164,6 +164,12 @@ reader.addEventListener("close",()=>{
   preload=[];
   if(ownsFullscreen && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
 });
+reader.onkeydown=e=>{
+  if(e.target.matches("select,input") || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
+  e.preventDefault();
+  if((e.key==="ArrowRight")!==rtl) nextPage();
+  else byId("prev").click();
+};
 // Object URLs let the browser display local images without uploading them.
 byId("add").onclick = () => byId("files").click();
 byId("files").onchange = event => {
