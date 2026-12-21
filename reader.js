@@ -203,6 +203,7 @@ byId("add").onclick = () => byId("files").click();
 byId("files").onchange = async event => {
   let files = Array.from(event.target.files);
   if (!files.length) return;
+  event.target.value="";
   files.sort((a,b) => a.name.localeCompare(b.name, "en", {numeric:true}));
   if (!demo) pages.forEach(url => URL.revokeObjectURL(url));
   pages = files.map(file => URL.createObjectURL(file));
