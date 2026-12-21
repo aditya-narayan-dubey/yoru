@@ -27,7 +27,7 @@ Persistent personal library, scheduled release checks from permitted feeds. This
 
 ## Discover
 
-Run node server.mjs and open http://127.0.0.1:3210. Type to filter 1,500 catalog entries by title or alternate name. Search online requests up to 20 manga from Jikan, including cover URLs. This sends your query to Jikan and loads remote artwork from the image provider. Genre filters apply to the current list. Select a title for in-app details and local reading. Stars save bookmarks in this browser. Catalog entries do not include chapters.
+Run node server.mjs and open http://127.0.0.1:3210. Type to filter 2,500 bundled entries and synced additions by title or alternate name. Search online requests up to 20 manga from Jikan, including cover URLs. This sends your query to Jikan and loads remote artwork from the image provider. Genre filters apply to the current list. Select a title for in-app details and local reading. Stars save bookmarks in this browser. Catalog entries do not include chapters.
 
 Try editing the picks array in discover.js. Each row contains a MyAnimeList ID, title and comma-separated genres. renderBooks filters the list and renderCard creates each title button and star.
 
@@ -55,6 +55,20 @@ Continue reading opens the last edition. Select Continue in its chapter list to 
 
 ## Discover catalog
 
-The first ten picks are followed by 1,490 entries from a MangaDex snapshot ordered by follower count. The source query selects Japanese originals with English translations listed and safe or suggestive ratings. Repeated IDs and matching normalized titles were filtered. Editions can still differ. This is a community popularity measure, not a worldwide sales ranking. The catalog is bundled and does not refresh with the release feed. Covers and chapters require internet and can change or be unavailable.
+The first ten picks are followed by 1,490 manga, 500 manhwa and 500 manhua entries from a MangaDex snapshot ordered by follower count. The source query selects Japanese, Korean and Chinese originals with English translations listed and safe or suggestive ratings. Repeated IDs and matching normalized titles were filtered. Editions can still differ. This is a community popularity measure, not a worldwide sales ranking. The catalog is bundled and does not refresh with the release feed. Covers and chapters require internet and can change or be unavailable.
 
-Type to filter the whole catalog locally. Use the bottom page selector to jump across 60 pages of 25 titles. Search online separately queries Jikan for titles outside the catalog. Clear the search field to return.
+Type to filter the whole catalog locally. Use the bottom page selector to jump across pages of 25 titles. Search online separately queries Jikan for titles outside the catalog. Clear the search field to return.
+
+## Catalog updates
+
+Discover groups series by original language. Manga uses Japanese, Manhwa uses Korean and Manhua uses Chinese. Select All titles for a combined local search. Selecting a tab clears the previous search and genre. Search online is a separate Jikan search.
+
+At startup and every 30 minutes while Node runs, updates.mjs requests the newest 50 MangaDex listings for each of ja, ko, zh and zh-hk with English translations listed and safe or suggestive ratings. It stores metadata in private/titles.json, ignored by Git. New arrivals collects additions beyond the bundled catalog, newest first. The browser checks the local server once a minute. The saved list survives restarts. Updates can miss listings between checks or during outages. Chapter availability varies.
+
+## v0.7 library and themes
+
+Choose Violet, Ocean, Crimson or AMOLED in the sticky header. The spotlight cycles every nine seconds and pauses on hover or keyboard focus. Use Play or Pause to control it. Reduced motion starts paused.
+
+Open a series to choose a shelf or mark a favorite. Library also includes the existing star bookmarks. History keeps the most recent page for up to 60 online editions. Open an entry and select Continue in the chapter list. Older versions stored only the last edition for this list, so earlier sessions are not reconstructed.
+
+Shelves, reader progress, history and theme are local to the same browser profile and origin. Clearing site data removes them. Series links use the URL fragment. Entries outside the bundled catalog may require the same browser history to reopen.
