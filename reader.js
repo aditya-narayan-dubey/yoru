@@ -170,6 +170,19 @@ reader.onkeydown=e=>{
   if((e.key==="ArrowRight")!==rtl) nextPage();
   else byId("prev").click();
 };
+
+// Record the visible page without rebuilding the scroll strip.
+view.onscroll=()=>{
+  if(!reader.open || !scrolling()) return;
+  const mark=view.scrollTop+view.clientHeight*0.35;
+  if(view.scrollTop>0 && view.scrollTop+view.clientHeight>=view.scrollHeight-2) {
+    if(current!==sources().length-1) progress(sources().length-1);
+    return;
+  }
+  let index=0;
+  while(index+1<strip.children.length && strip.children[index+1].offsetTop<=mark) index++;
+  if(index!==current) progress(index);
+};
 // Object URLs let the browser display local images without uploading them.
 byId("add").onclick = () => byId("files").click();
 byId("files").onchange = event => {
