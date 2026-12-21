@@ -13,6 +13,7 @@ function option(label, action, resume=false) {
 }
 
 async function load(path, retry, display) {
+  byId("chapterTools").hidden=true;
   currentRequest?.abort();
   const controller = currentRequest = new AbortController();
   choices.replaceChildren();
@@ -30,6 +31,10 @@ async function load(path, retry, display) {
 }
 
 function prepareChapters(book) {
+  byId("chapterQuery").value="";
+  const known=book.dex || staffCovers[book.id]?.split("/")[2] || library.find(b=>b.id===book.id)?.dex;
+  requestProfile(known,book);
+  byId("chapterTools").hidden=true;
   currentRequest?.abort();
   choices.replaceChildren();
   if (location.origin !== "http://127.0.0.1:3210") {
