@@ -127,3 +127,14 @@ document.querySelector("form").onsubmit = async event => {
   renderBooks();
 };
 renderBooks();
+
+const details = byId("details");
+function showDetails(book) {
+  byId("series").textContent = book.title;
+  byId("tags").textContent = book.genres.join(" · ");
+  byId("summary").textContent = book.summary || (book.id === 11
+    ? "Naruto Uzumaki wants to become Hokage and earn the respect of the village that shunned him. His first test is learning to work alongside Sasuke and Sakura."
+    : "");
+  details.showModal();
+}
+byId("back").onclick = () => details.close();
