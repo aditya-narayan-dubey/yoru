@@ -200,3 +200,32 @@ hot.onclick=e=>{
   const r=hot.getBoundingClientRect();
   if(e.target===hot && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) hot.close();
 };
+
+async function rankings() {
+  let rows;
+  try {rows=(await getRows("popular")).map(series);}
+  catch {
+    rows=picks;
+    byId("basis").textContent="OFFLINE · STAFF PICKS";
+    byId("charts").querySelector("h2").textContent="Staff picks";
+  }
+  for(const [index,book] of rows.entries()){
+    const row=document.createElement("button");
+    const number=document.createElement("b");
+    number.textContent=String(index+1).padStart(2,"0");
+    const cover=new Image();
+    cover.alt="";
+    cover.loading="lazy";
+    cover.onerror=()=>cover.hidden=true;
+    cover.src=artFor(book)||"night.svg";
+    const name=document.createElement("span");
+    name.textContent=book.title;
+    const genre=document.createElement("em");
+    genre.textContent=book.genres.slice(0,2).join(" · ");
+    name.append(genre);
+    row.append(number,cover,name);
+    row.onclick=()=>showDetails(book);
+    byId("leaders").append(row);
+  }
+  byId("expand").hidden=rows.length<=7;
+}
