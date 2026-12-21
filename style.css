@@ -19,3 +19,9 @@ dialog::backdrop { background:#000e }
 article { text-align:center }
 article img { max-width:100%; max-height:60dvh }
 article p { margin:auto; font:italic 21px Georgia; color:white; padding-top:12px }
+@media(max-width:680px){
+  main { grid-template-columns:100%; margin:0 }
+  main img { grid-row:1; height:32vh }
+  section { padding:25px }
+  strong { font-size:21px }
+}
