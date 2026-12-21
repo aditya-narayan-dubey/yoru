@@ -95,3 +95,35 @@ byId("saved").onclick = () => {
   query.oninput();
 };
 
+// Only submitting the form sends the search term to Jikan.
+document.querySelector("form").onsubmit = async event => {
+  event.preventDefault();
+  request?.abort();
+  savedOnly = false;
+  genre.value = "";
+  const controller = request = new AbortController();
+  const timer = setTimeout(() => controller.abort("timeout"), 10000);
+  message = "Searching online…";
+  renderBooks();
+  const params = new URLSearchParams({type:"manga",sfw:"true",limit:"20"});
+  if (query.value.trim()) params.set("q",query.value.trim());
+  else params.set("order_by","popularity");
+  try {
+    const response = await fetch("https://api.jikan.moe/v4/manga?" + params, {signal:controller.signal});
+    if (!response.ok) throw Error();
+    const {data} = await response.json();
+    books = data.map(item => ({
+      id:item.mal_id, title:item.title_english || item.title,
+      genres:item.genres.map(g => g.name), cover:item.images.jpg.image_url
+    }));
+    message = "Online results";
+  } catch {
+    if (controller.signal.aborted && controller.signal.reason !== "timeout") return;
+    books = picks;
+    message = "Online search unavailable. Showing matching staff picks";
+  } finally {
+    clearTimeout(timer);
+  }
+  renderBooks();
+};
+renderBooks();
