@@ -34,6 +34,7 @@ createServer(async (req,res)=>{
     if(file==="find" && title && title.length<=150)
       path="manga?title="+encodeURIComponent(title)+"&limit=10";
     if(/^[a-f0-9-]{36}$/.test(id)){
+      if(file==="profile") path="manga/"+id+"?includes[]=author&includes[]=artist&includes[]=manga&includes[]=cover_art";
       if(file==="feed") path="manga/"+id+"/feed?translatedLanguage[]=en&order[chapter]=asc&limit=100";
       const offset=Number(url.searchParams.get("offset"));
       if(file==="feed" && Number.isInteger(offset) && offset>0 && offset<10000) path+="&offset="+offset;
