@@ -38,3 +38,9 @@ Open the project folder in VS Code. In PowerShell run `node server.mjs` using No
 Select Naruto → Naruto (Official Colored) → Chapter 1. For other titles use Find editions and check the edition name. English chapters come from MangaDex. Availability varies, some chapters may be missing and external-only listings are excluded. Next chapter advances through the loaded list, which can skip gaps. Load more to include later chapters. Reopen the edition to continue from a saved page in this browser. Load more again if your saved chapter is beyond the first batch.
 
 The local server forwards catalog and chapter requests to MangaDex. The local server relays images from MangaDex for this reader. No chapter files are added to this repository. Review source terms and permissions before publishing a hosted version.
+
+## Home and performance
+
+Use Node 24 with `node server.mjs` and visit http://127.0.0.1:3210. The spotlight arrow cycles through featured series. Trending ranks safe-rated MangaDex entries added in the last 90 days by total followers. If unavailable, the label identifies all-time rankings or offline picks. Release rows open the series chapter list. These show up to six distinct series from the latest 30 safe-rated English entries with available pages. The open tab checks every 30 minutes or on Refresh. There is no background job when closed.
+
+Continue reading opens the last edition. Select Continue in its chapter list to resume. Page images may be cached privately in the browser for five minutes. One extra page is fetched ahead unless the browser signals data saver mode. Cover images can be cached for one day. Local files still stay on your device.
