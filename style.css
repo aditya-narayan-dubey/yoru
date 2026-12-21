@@ -106,3 +106,12 @@ body:has(#viewer[open]) { overflow:hidden }
 #viewer #counter { margin-right:auto; font-variant-numeric:tabular-nums; max-width:none }
 #viewport { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; position:relative }
 #strip { margin:auto; display:flex; min-height:100%; align-items:flex-start; justify-content:center; position:relative }
+#strip figure { margin:0; width:100%; min-width:0; text-align:center; align-self:center }
+#strip.double figure { width:50% }
+#strip img { display:block; margin:auto; width:100%; height:auto }
+#strip:not(.scroll) img { object-fit:contain; max-height:var(--fit,74dvh) }
+#strip.double figure:first-child img { object-position:right center }
+#strip.double figure:last-child img { object-position:left center }
+#strip[style*="row-reverse"] figure:first-child img { object-position:left center }
+#strip[style*="row-reverse"] figure:last-child img { object-position:right center }
+#strip figcaption { font:italic 18px Georgia; padding:12px }
