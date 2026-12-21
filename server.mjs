@@ -1,7 +1,7 @@
 // Run with node server.mjs. Only serve the reader files on this computer.
 import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
-const files = {"index.html":"text/html","style.css":"text/css","reader.js":"text/javascript","discover.js":"text/javascript","chapters.js":"text/javascript","night.svg":"image/svg+xml","window.svg":"image/svg+xml","dawn.svg":"image/svg+xml"};
+const files = {"home.js":"text/javascript","index.html":"text/html","style.css":"text/css","reader.js":"text/javascript","discover.js":"text/javascript","chapters.js":"text/javascript","night.svg":"image/svg+xml","window.svg":"image/svg+xml","dawn.svg":"image/svg+xml"};
 // Keep recent image addresses in memory. No manga files are written to disk.
 const images=new Map();
 createServer(async (req,res)=>{
@@ -13,16 +13,22 @@ createServer(async (req,res)=>{
       const data = await readFile(new URL(file,import.meta.url));
       return res.writeHead(200,{"Content-Type":files[file]}).end(data);
     }
-    if(images.has(file)){
-      const image=await fetch(images.get(file),{redirect:"error",signal:AbortSignal.timeout(25000)});
+    const cover=/^cover\/([a-f0-9-]{36})\/([a-f0-9-]{36}\.(?:jpg|jpeg|png|webp))$/.exec(file);
+    if(cover || images.has(file)){
+      const image=await fetch(cover ? "https://uploads.mangadex.org/covers/"+cover[1]+"/"+cover[2]+".512.jpg" : images.get(file),{redirect:"error",signal:AbortSignal.timeout(25000)});
       const type=image.headers.get("content-type");
       if(!image.ok || !/^image\/(jpeg|png|webp|gif|avif)$/.test(type)) return res.writeHead(502).end();
       const bytes=Buffer.from(await image.arrayBuffer());
-      return res.writeHead(200,{"Content-Type":type,"Cache-Control":"no-store"}).end(bytes);
+      return res.writeHead(200,{"Content-Type":type,"Cache-Control":cover?"private,max-age=86400":"private,max-age=300"}).end(bytes);
     }
     const id = url.searchParams.get("id");
     const title = url.searchParams.get("title");
     let path;
+    const since=new Date(Date.now()-90*86400000).toISOString().slice(0,19);
+    const popular="manga?limit=10&includes[]=cover_art&order[followedCount]=desc&contentRating[]=safe";
+    if(file==="trending") path=popular+"&createdAtSince="+since;
+    if(file==="popular") path=popular;
+    if(file==="latest") path="chapter?limit=30&includes[]=manga&translatedLanguage[]=en&order[readableAt]=desc&contentRating[]=safe";
     if(file==="find" && title && title.length<=150)
       path="manga?title="+encodeURIComponent(title)+"&limit=10";
     if(/^[a-f0-9-]{36}$/.test(id)){
