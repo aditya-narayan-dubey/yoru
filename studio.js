@@ -235,3 +235,13 @@ byId("expand").onclick=()=>{
   byId("expand").setAttribute("aria-expanded",more);
 };
 rankings();
+byId("quick").onsubmit=e=>{
+  e.preventDefault();
+  savedOnly=false;
+  kind="all";
+  genre.value="";
+  query.value=byId("quick").elements[0].value.trim();
+  query.oninput();
+  byId("discover").scrollIntoView();
+  query.focus({preventScroll:true});
+};
