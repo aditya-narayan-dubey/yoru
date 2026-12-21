@@ -50,7 +50,10 @@ function prepareChapters(book) {
       notice.textContent = data.length ? "Select a matching edition" : "No editions found.";
       for (const item of data) {
         const name = item.attributes.title.en || Object.values(item.attributes.title)[0];
-        option(name,()=>chapterList(item.id,name));
+        option(name,()=>{
+          requestProfile(item.id,book);
+          chapterList(item.id,name);
+        });
       }
     });
   }
