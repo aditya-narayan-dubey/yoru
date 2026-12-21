@@ -27,7 +27,7 @@ Persistent personal library, scheduled release checks from permitted feeds. This
 
 ## Discover
 
-Run index.html with Live Server. Type to filter ten built-in titles. Search online requests up to 20 manga from Jikan, including cover URLs. This sends your query to Jikan and loads remote artwork from the image provider. Genre filters apply to the current list. Select a title for in-app details and local reading. Stars save bookmarks in this browser. Catalog entries do not include chapters.
+Run node server.mjs and open http://127.0.0.1:3210. Type to filter 1,500 catalog entries by title or alternate name. Search online requests up to 20 manga from Jikan, including cover URLs. This sends your query to Jikan and loads remote artwork from the image provider. Genre filters apply to the current list. Select a title for in-app details and local reading. Stars save bookmarks in this browser. Catalog entries do not include chapters.
 
 Try editing the picks array in discover.js. Each row contains a MyAnimeList ID, title and comma-separated genres. renderBooks filters the list and renderCard creates each title button and star.
 
@@ -52,3 +52,9 @@ Continue reading opens the last edition. Select Continue in its chapter list to 
 - Drag the page slider to jump. Use − and + for 50–250% zoom. Select the percentage to reset. Fullscreen appears in supported browsers.
 - Reading mode, RTL and automatic advancement are saved in this browser. Online progress is kept per edition. The sample and local files also support all three layouts.
 - Scroll uses lazy image loading. Single and Double request up to two upcoming pages unless the browser signals data saver mode. This may use extra bandwidth.
+
+## Discover catalog
+
+The first ten picks are followed by 1,490 entries from a MangaDex snapshot ordered by follower count. The source query selects Japanese originals with English translations listed and safe or suggestive ratings. Repeated IDs and matching normalized titles were filtered. Editions can still differ. This is a community popularity measure, not a worldwide sales ranking. The catalog is bundled and does not refresh with the release feed. Covers and chapters require internet and can change or be unavailable.
+
+Type to filter the whole catalog locally. Use the bottom page selector to jump across 60 pages of 25 titles. Search online separately queries Jikan for titles outside the catalog. Clear the search field to return.
