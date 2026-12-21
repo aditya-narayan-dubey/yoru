@@ -1,3 +1,17 @@
+// Match covers by catalog ID so older bookmarks get them too.
+const staffCovers = {
+  "11": "/cover/a787b10a-02d0-46c0-8236-0d01d69ad4a3/a2b399c6-a938-4971-89f3-870b30038e5a.jpg",
+  "13": "/cover/a1c7c817-4e59-43b7-9365-09675a149a6f/5d86f87d-c96b-492b-a184-1aa775b3a1a3.jpg",
+  "1706": "/cover/1044287a-73df-48d0-b0b2-5327f32dd651/92e82cbb-de1e-47f0-a3ae-22f480a59994.jpg",
+  "25": "/cover/dd8a907a-3850-4f95-ba03-ba201a8399e3/a9cd0207-1b86-4738-a2b5-3575c32d5315.jpg",
+  "21": "/cover/75ee72ab-c6bf-4b87-badd-de839156934c/d6555598-8202-477d-acde-303202cb3475.jpg",
+  "26": "/cover/db692d58-4b13-4174-ae8c-30c515c0689c/1d8757ea-411c-4045-96fc-79002c61af55.jpg",
+  "44347": "/cover/d8a959f7-648e-4c8d-8f23-f1f3f8e129f3/27b3803c-8e9b-4094-bb09-597906541a15.jpg",
+  "70345": "/cover/fffbfac3-b7ad-41ee-9581-b4d90ecec941/b6842627-f562-43e1-9f67-148abcf11310.jpg",
+  "104": "/cover/58be6aa6-06cb-4ca5-bd20-f1392ce451fb/ff8d4f70-1797-4036-8241-c63b2237254e.jpg",
+  "2": "/cover/801513ba-a712-498c-8f57-cae55b38cc92/81e1c82d-6672-400c-8c58-4ff9bfb89031.jpg"
+};
+
 // Each row contains a MyAnimeList ID, title, genres.
 const picks = [
   [13, "One Piece", "Action,Adventure,Fantasy"],
@@ -46,10 +60,10 @@ function renderBooks() {
   byId("saved").textContent = savedOnly ? "← All titles" : "My bookmarks";
   byId("status").textContent = (savedOnly ? "Bookmarks" : message) + " · " +
     (matches.length || (savedOnly ? "No matches. Use ☆ to save a title." : "No matches. Try another title or genre."));
-  matches.forEach(renderCard);
+  matches.forEach(book=>renderCard(book));
 }
 
-function renderCard(book) {
+function renderCard(book, shelf=grid) {
   const card = document.createElement("div");
   card.className = "card";
   const link = document.createElement("button");
@@ -58,12 +72,19 @@ function renderCard(book) {
   const art = document.createElement("span");
   art.className = "art";
   art.textContent = book.title;
-  art.style.setProperty("--hue", book.id * 53 % 360);
+  art.style.setProperty("--hue", (parseInt(book.id,16)||5) * 53 % 360);
   art.setAttribute("aria-hidden","true");
   const image = new Image();
   image.alt = "";
   image.onload = () => art.replaceChildren(image);
-  if (book.cover) image.src = book.cover;
+  const fallback = staffCovers[book.id];
+  if (book.cover && fallback && book.cover !== fallback) {
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = fallback;
+    };
+  }
+  if (book.cover || fallback) image.src = book.cover || fallback;
   link.append(art, book.title);
   const tags = document.createElement("p");
   tags.textContent = book.genres.slice(0,2).join(" · ");
@@ -73,12 +94,12 @@ function renderCard(book) {
   star.setAttribute("aria-label",(exists ? "Remove " : "Save ") + book.title);
   star.onclick = () => {
     bookmarks = exists ? bookmarks.filter(item => item.id !== book.id) : [...bookmarks, book];
-    renderBooks();
+    renderBooks(); document.dispatchEvent(new Event("stars"));
     try { localStorage.setItem("yoru-books", JSON.stringify(bookmarks)); }
     catch { byId("status").textContent = "Bookmarks only available until reload."; }
   };
   card.append(link, tags, star);
-  grid.append(card);
+  shelf.append(card);
 }
 
 genre.onchange = renderBooks;
