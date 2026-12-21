@@ -133,3 +133,9 @@ body:has(#viewer[open]) { overflow:hidden }
 #query { scroll-margin-top:20px }
 #pager>* { padding:11px 14px }
 @media(max-width:450px){ #pager>* {font-size:12px; padding:10px 7px} }
+#formats { display:flex; flex-wrap:wrap; gap:8px }
+#formats button { padding:10px 14px; color:#eeeaf6 }
+#formats span { font-size:12px; color:#d3c2eb; margin-left:6px; font-weight:400 }
+#formats [aria-pressed=true] { border-color:#c294ff; background:#6328aa }
+#syncInfo { font-size:13px; margin:12px 0 20px }
+@media(max-width:520px){ #formats button { flex:1 auto; padding:10px } }
