@@ -1,7 +1,8 @@
+import {updates,startUpdates} from "./updates.mjs";
 // Run with node server.mjs. Only serve the reader files on this computer.
 import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
-const files = {"catalog.js":"text/javascript","home.js":"text/javascript","index.html":"text/html","style.css":"text/css","reader.js":"text/javascript","discover.js":"text/javascript","chapters.js":"text/javascript","night.svg":"image/svg+xml","window.svg":"image/svg+xml","dawn.svg":"image/svg+xml"};
+const files = {"moon.svg":"image/svg+xml","studio.js":"text/javascript","studio.css":"text/css","catalog.js":"text/javascript","home.js":"text/javascript","index.html":"text/html","style.css":"text/css","reader.js":"text/javascript","discover.js":"text/javascript","chapters.js":"text/javascript","night.svg":"image/svg+xml","window.svg":"image/svg+xml","dawn.svg":"image/svg+xml"};
 // Keep recent image addresses in memory. No manga files are written to disk.
 const images=new Map();
 createServer(async (req,res)=>{
@@ -9,6 +10,7 @@ createServer(async (req,res)=>{
     if(req.headers.host !== "127.0.0.1:3210" || req.method !== "GET") return res.writeHead(403).end();
     const url = new URL(req.url,"http://127.0.0.1:3210");
     const file = url.pathname.slice(1) || "index.html";
+    if(file==="updates") return res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"}).end(JSON.stringify(updates));
     if(Object.hasOwn(files,file)){
       const data = await readFile(new URL(file,import.meta.url));
       return res.writeHead(200,{"Content-Type":files[file]}).end(data);
@@ -53,3 +55,4 @@ createServer(async (req,res)=>{
     res.writeHead(response.status,{"Content-Type":"application/json","Cache-Control":"no-store"}).end(JSON.stringify(data));
   } catch { res.writeHead(502).end(); }
 }).listen(3210,"127.0.0.1",()=>console.log("Open http://127.0.0.1:3210"));
+startUpdates();
