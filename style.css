@@ -115,3 +115,8 @@ body:has(#viewer[open]) { overflow:hidden }
 #strip[style*="row-reverse"] figure:first-child img { object-position:left center }
 #strip[style*="row-reverse"] figure:last-child img { object-position:right center }
 #strip figcaption { font:italic 18px Georgia; padding:12px }
+#strip.scroll { display:block; max-width:var(--limit,900px) }
+#strip.scroll figure { min-height:12px }
+#strip.scroll img { aspect-ratio:auto 2/3 }
+#viewer #jump { flex:1; min-width:45px; padding:0; accent-color:#c18fff }
+#autoLabel { text-align:center; padding:6px; font-size:14px }
