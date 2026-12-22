@@ -14,6 +14,7 @@ function connectSources(book) {
   selectedSource={edition,book};
   publisherPanel(key);
   personalPanel(selectedSource);
+  komgaPanel(selectedSource);
 }
 
 function external(label,url) {
@@ -153,4 +154,34 @@ async function personalPanel(source) {
     picker.click();
   };
   try {await paint();} catch {note.textContent="Browser storage unavailable.";}
+}
+
+async function komgaPanel(source){
+  const area=byId("komgaBooks");
+  area.replaceChildren();
+  const {edition,book}=source;
+  const path="/komga?edition="+encodeURIComponent(edition);
+  try {
+    const res=await fetch(path);
+    if(!res.ok) throw Error();
+    const books=await res.json();
+    if(source!==selectedSource || !books.length) return;
+    const key="komga-"+edition;
+    function render(){
+      area.replaceChildren();
+      const heading=document.createElement("small");
+      heading.textContent="KOMGA · MY SERVER";
+      area.append(heading);
+      const saved=stored(key,{})||{};
+      for(const item of books) {
+        const button=document.createElement("button");
+        const resume=saved.id===item.id ? saved.page : 0;
+        button.textContent=item.title+" · "+item.pages+" pages"+(resume?" · Continue p. "+(resume+1):"");
+        area.append(button);
+      }
+    }
+    render();
+  } catch {
+    if(source===selectedSource) area.textContent="Komga unavailable. Check the local server and private configuration.";
+  }
 }
