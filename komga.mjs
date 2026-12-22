@@ -22,4 +22,9 @@ export async function komga(url,res) {
       id:b.id,title:b.metadata?.title||b.name,number:b.metadata?.number||b.number,pages:b.media.pagesCount
     })));
   }
+  if(!/^[a-zA-Z0-9_-]+$/.test(book)) throw Error();
+  const page=Number(url.searchParams.get("page"));
+  if(!Number.isSafeInteger(page)||page<1) throw Error();
+  const data=await (await get("books/"+book)).json();
+  if(data.seriesId!==series || page>data.media.pagesCount) throw Error();
 }
