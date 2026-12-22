@@ -27,3 +27,13 @@ empty-output/
 *.db-*
 *.sqlitedb
 *.p12
+
+# Reviewed README screenshots only
+!/docs/screenshots/home.webp
+!/docs/screenshots/trending.webp
+!/docs/screenshots/discover.webp
+!/docs/screenshots/catalog.webp
+!/docs/screenshots/series.webp
+!/docs/screenshots/chapters.webp
+!/docs/screenshots/insights.webp
+!/docs/screenshots/mobile-reader.webp
