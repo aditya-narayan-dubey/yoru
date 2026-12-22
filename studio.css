@@ -153,3 +153,4 @@ body { width:min(94%,1440px) }
 #localShelf summary {cursor:pointer;font-weight:600}
 #localNumber {width:115px}
 #copies div {margin-top:8px}
+#komgaBooks:not(:empty) { display:grid; gap:8px; max-height:30vh; overflow:auto; margin:16px 0 }
