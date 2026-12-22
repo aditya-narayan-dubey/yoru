@@ -150,3 +150,4 @@ body { width:min(94%,1440px) }
 #publishers p,#localShelf p {font-size:14px; margin:8px 0}
 #publishers div,#copies div {display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 #publishers a {color:var(--accent); font-size:14px}
+#localShelf summary {cursor:pointer;font-weight:600}
