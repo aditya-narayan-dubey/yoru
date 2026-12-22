@@ -1,0 +1,27 @@
+import {validConfig,validState} from "../server/cloud-validation.mjs";
+// Run locally before the first cloud sync. Never upload the SQLite file.
+import {DatabaseSync} from "node:sqlite";
+import {readFileSync} from "node:fs";
+import {join} from "node:path";
+const base=process.env.SUPABASE_URL;
+const apikey=process.env.SUPABASE_PUBLISHABLE_KEY;
+const email=process.env.YORU_EMAIL;
+if(!validConfig(base,apikey,email)) throw Error("Check the Supabase project URL, publishable key and owner email.");
+const db=new DatabaseSync(join(process.env.YORU_DATA||"private","reader.sqlite"),{readOnly:true});
+const row=db.prepare("select body from cloud where id=1").get();
+db.close();
+if(!row) throw Error("Use Sync now on your local server first.");
+const data=JSON.parse(row.body);
+if(!validState(data)||Buffer.byteLength(JSON.stringify({rev:1,data}))>4000000) throw Error("Unsupported or oversized library. No data sent.");
+const password=readFileSync(0,"utf8").replace(/\r?\n$/,"");
+if(password.length<14||password.length>256) throw Error("Check the owner password.");
+const headers={apikey,"Content-Type":"application/json"};
+const auth=await fetch(base+"/auth/v1/token?grant_type=password",{method:"POST",headers,redirect:"error",signal:AbortSignal.timeout(15000),body:JSON.stringify({email,password})});
+if(!auth.ok) throw Error("Check the owner email and password.");
+const session=await auth.json();
+if(!session.access_token || session.user?.email!==email) throw Error("Owner mismatch.");
+headers.Authorization="Bearer "+session.access_token;
+headers.Prefer="return=representation";
+const result=await fetch(base+"/rest/v1/yoru_state?rev=eq.0&select=rev",{method:"PATCH",headers,redirect:"error",signal:AbortSignal.timeout(15000),body:JSON.stringify({rev:1,data})});
+if(!result.ok||!(await result.json()).length) throw Error("Check cloud setup. Only an unused library can be imported.");
+console.log("Reading progress imported.");

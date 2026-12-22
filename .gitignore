@@ -20,3 +20,10 @@ private/
 *.epub
 !/public/images/icon-192.png
 !/public/images/icon-512.png
+
+.vercel/
+empty-output/
+*.db
+*.db-*
+*.sqlitedb
+*.p12

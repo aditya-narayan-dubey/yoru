@@ -1,0 +1,50 @@
+import {randomUUID} from "node:crypto";
+import {validConfig,validState} from "../server/cloud-validation.mjs";
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+Object.assign(process.env,{SUPABASE_URL:"https://demo.supabase.co",SUPABASE_PUBLISHABLE_KEY:"sb_publishable_"+randomUUID(),YORU_EMAIL:"owner@example.org"});
+const {default:handler}=await import("../api/index.js");
+test("cloud owner gate, sign-in, cookie, sync and stale revisions",async t=>{
+ const client=fetch;
+ t.mock.method(globalThis,"fetch",async(url,opts)=>{
+   const path=new URL(url).pathname;
+   if(path==="/auth/v1/token")return Response.json({access_token:"ok",expires_in:3600,user:{email:process.env.YORU_EMAIL}});
+   if(opts.headers.Authorization!=="Bearer ok")return new Response(null,{status:401});
+   if(path==="/auth/v1/logout")return new Response(null,{status:204});
+   if(path==="/auth/v1/user")return Response.json({email:process.env.YORU_EMAIL});
+   if(path==="/rest/v1/yoru_state")return Response.json(url.includes("eq.8")?[]:[{rev:1,data:{}}]);
+   throw Error(path);
+ });
+ const server=createServer(handler);
+ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+ t.after(()=>server.close());
+ const origin="http://127.0.0.1:"+server.address().port;
+ const call=(route,cookie="",body)=>client(origin+"/api/index?yoruPath="+route,{headers:{cookie,origin:origin.replace("http:","https:"),"Content-Type":"application/json"},method:body?"POST":"GET",body:JSON.stringify(body)});
+ assert.match(await (await call("")).text(),/Sign in/);
+ assert.equal((await call("api/state")).status,401);
+ const login=await call("api/login","",{password:randomUUID()});
+ assert.match(login.headers.get("set-cookie"),/Secure; HttpOnly/);
+ const cookie="__Host-yoru=ok";
+ const html=await (await call("",cookie)).text();
+ assert.match(html,/reader.js/);
+ for(const [,asset] of html.matchAll(/(?:src|href)="\/?([\w.-]+\.(?:js|css|svg|webmanifest))"/g)) assert.equal((await call(asset,cookie)).status,200,asset);
+ for(const asset of ["sw.js","offline.html","icon-192.png","icon-512.png"]) assert.equal((await call(asset)).status,200,asset);
+ for(const path of ["private/reader.sqlite","komga&book=1","server/cloud.mjs",".env"]) assert.equal((await call(path,cookie)).status,404,path);
+ assert.deepEqual(await (await call("komga",cookie)).json(),[]);
+ assert.equal((await call("catalog.js")).status,401);
+ assert.equal((await call("api/state",cookie,{rev:-1,data:{}})).status,400);
+ assert.match((await call("api/logout",cookie,{})).headers.get("set-cookie"),/Max-Age=0/);
+ assert.equal((await call("api/state",cookie,{rev:0,data:{palette:"dark"}})).status,200);
+ assert.equal((await call("api/state",cookie,{rev:8,data:{}})).status,409);
+ assert.equal((await call("api/state",cookie,{rev:1,data:{password:randomUUID()}})).status,400);
+});
+
+test("cloud config and import guard reject unintended data",()=>{
+ const url=process.env.SUPABASE_URL,email=process.env.YORU_EMAIL;
+ assert.equal(validConfig(url,"invalid",email),false);
+ assert.equal(validConfig(url+"/path",process.env.SUPABASE_PUBLISHABLE_KEY,email),false);
+ assert.equal(validState({"personal-123":"archive"}),false);
+ assert.equal(validState({shelves:{}}),false);
+ assert.equal(validState({shelves:"{}",palette:JSON.stringify("Ocean")}),true);
+});

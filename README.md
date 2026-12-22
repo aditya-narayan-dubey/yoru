@@ -22,6 +22,10 @@ Choose **Watch chapters** on a matched edition. The reader checks up to 20 recen
 
 Run commands from the repository root. The server maps browser URLs to the folders above. Keep the service worker at the root URL.
 
+### Optional cloud deployment
+
+See [Vercel and Supabase](deploy/VERCEL.md) for the separate cloud function, owner setup and optional progress import. Local mode requires no Supabase credentials.
+
 ### Private deployment
 
 - Run one Node instance. The app binds to loopback. Use a dedicated HTTPS origin behind a private VPN or a restricted reverse proxy that preserves Host. Serve only through Node. Never publish the project directory through a static server.
