@@ -68,3 +68,12 @@ function localDB() {
   });
   return database;
 }
+async function transact(mode,fn) {
+  const db=await localDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction("archives",mode);
+    const result=fn(tx.objectStore("archives"));
+    tx.oncomplete=()=>resolve(result.result);
+    tx.onabort=()=>reject(tx.error);
+  });
+}
