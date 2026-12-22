@@ -209,6 +209,7 @@ function showDetails(book) {
   if(details.open) history.replaceState({book,fromYoru:history.state?.fromYoru},"","#series/"+encodeURIComponent(keyFor(book)));
   prepareChapters(book);
   fillProfile(book);
+  connectSources(book);
   byId("series").textContent = book.title;
   byId("tags").textContent = book.genres.join(" · ");
   byId("summary").textContent = book.summary || (book.id === 11
