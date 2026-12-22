@@ -127,6 +127,7 @@ reader.addEventListener("close",()=>{
   if(!session) return;
   const old=session;
   session=null;
+  if(old.local) old.urls.forEach(url=>URL.revokeObjectURL(url));
   if(old.advance && old.next) old.next();
   else old.render();
 });
