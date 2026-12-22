@@ -152,3 +152,4 @@ body { width:min(94%,1440px) }
 #publishers a {color:var(--accent); font-size:14px}
 #localShelf summary {cursor:pointer;font-weight:600}
 #localNumber {width:115px}
+#copies div {margin-top:8px}
