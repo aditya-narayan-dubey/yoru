@@ -5,3 +5,7 @@ Run node server.mjs and open http://127.0.0.1:3210. Official readers open only o
 ### Save a chapter on this device
 
 Open a series, expand My chapters, enter the number, and select Add archive. Select one trusted CBZ or ZIP of images that you have permission to use. Repeat for additional chapters. Open the saved chapter from this section to use the reader. Reading progress is independent of MangaDex. Only adjacent local chapters advance automatically. These copies are stored in IndexedDB for this edition and browser profile. Keep the original files as clearing site data or eviction can remove saved copies. Remove deletes only the browser copy.
+
+### Optional local Komga server
+
+Only for users who already run Komga on this computer. Create private/komga.json in the project folder. Keep this file private and outside commits. Use a dedicated Komga account with access limited to the desired books. The example maps Solo Leveling to a series in your own Komga library.
