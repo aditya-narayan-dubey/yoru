@@ -4,7 +4,7 @@ import {updates,startUpdates} from "./updates.mjs";
 // Run with node server.mjs. Only serve the reader files on this computer.
 import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
-const files = {"fflate.js":"text/javascript","availability.js":"text/javascript","moon.svg":"image/svg+xml","studio.js":"text/javascript","studio.css":"text/css","catalog.js":"text/javascript","home.js":"text/javascript","index.html":"text/html","style.css":"text/css","reader.js":"text/javascript","discover.js":"text/javascript","chapters.js":"text/javascript","night.svg":"image/svg+xml","window.svg":"image/svg+xml","dawn.svg":"image/svg+xml"};
+const files = {"sources.js":"text/javascript","fflate.js":"text/javascript","availability.js":"text/javascript","moon.svg":"image/svg+xml","studio.js":"text/javascript","studio.css":"text/css","catalog.js":"text/javascript","home.js":"text/javascript","index.html":"text/html","style.css":"text/css","reader.js":"text/javascript","discover.js":"text/javascript","chapters.js":"text/javascript","night.svg":"image/svg+xml","window.svg":"image/svg+xml","dawn.svg":"image/svg+xml"};
 // Keep recent image addresses in memory. No manga files are written to disk.
 const images=new Map();
 createServer(async (req,res)=>{
