@@ -15,4 +15,11 @@ export async function komga(url,res) {
     if(!r.ok) throw Error();
     return r;
   }
+  const book=url.searchParams.get("book");
+  if(!book){
+    const listing=await (await get("series/"+series+"/books?unpaged=true")).json();
+    return json(listing.content.filter(b=>b.media?.pagesCount>0).map(b=>({
+      id:b.id,title:b.metadata?.title||b.name,number:b.metadata?.number||b.number,pages:b.media.pagesCount
+    })));
+  }
 }
