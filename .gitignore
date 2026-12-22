@@ -9,3 +9,14 @@ private/
 *.pdf
 
 *.zip
+
+*.sqlite*
+*.pem
+*.key
+*.pfx
+*.cbr
+*.rar
+*.7z
+*.epub
+!icon-192.png
+!icon-512.png
