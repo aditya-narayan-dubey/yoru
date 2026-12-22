@@ -1,1 +1,3 @@
+## Additional sources
 
+Run node server.mjs and open http://127.0.0.1:3210. Official readers open only on click. VIZ index support covers Naruto, One Piece, Bleach, Jujutsu Kaisen, Chainsaw Man, Demon Slayer, My Hero Academia, One-Punch Man, Death Note and Hunter x Hunter. Solo Leveling has Tapas episode links from its public first listing page and a Tappytoon index. Episode numbers follow the directory and can differ from the viewer. The server caches public listings for one hour. Links can change. Access, prices, region restrictions and authentication are controlled by each publisher. These links do not supply pages to the built-in reader.
