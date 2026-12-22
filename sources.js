@@ -13,3 +13,12 @@ function connectSources(book) {
     (edition==="6b1eb93e-473a-4ab3-9922-1a66d2a29a4a"?"naruto":null);
   selectedSource={edition,book};
 }
+
+function external(label,url) {
+  const link=document.createElement("a");
+  link.textContent=label+" ↗";
+  link.href=url;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  return link;
+}
