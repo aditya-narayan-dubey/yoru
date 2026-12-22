@@ -97,6 +97,29 @@ async function personalPanel(source) {
     chapters=keys.map(k=>k[1]);
     if(chapters.length) panel.open=true;
     box.replaceChildren();
+    const saved=stored(progressKey,{}) || {};
+    for(const n of chapters) {
+      const row=document.createElement("div");
+      const read=document.createElement("button");
+      const resume=saved.id===n ? saved.page : 0;
+      read.textContent="Read Ch. "+n+(resume?" · Page "+(resume+1):"");
+      read.onclick=()=>openCopy(n,resume);
+      row.append(read);
+      box.append(row);
+    }
+  }
+  async function openCopy(n,page=0) {
+    try {
+      const file=await transact("readonly",store=>store.get([edition,n]));
+      const images=await archivePages(file);
+      if(source!==selectedSource || !details.open || reader.open) return;
+      images.sort((a,b)=>a.name.localeCompare(b.name,"en",{numeric:true}));
+      const next=chapters[chapters.indexOf(n)+1];
+      session={local:true,key:progressKey,name:book.title,edition,id:n,number:n,
+        urls:images.map(f=>URL.createObjectURL(f)),render:paint,
+        next:next<=Math.floor(n)+1?()=>openCopy(next):null};
+      openReader(page);
+    } catch {note.textContent="Could not open this archive.";}
   }
   try {await paint();} catch {note.textContent="Browser storage unavailable.";}
 }
