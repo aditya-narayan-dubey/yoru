@@ -1,3 +1,4 @@
+import {komga} from "./komga.mjs";
 import {directory} from "./providers.mjs";
 import {updates,startUpdates} from "./updates.mjs";
 // Run with node server.mjs. Only serve the reader files on this computer.
@@ -11,6 +12,10 @@ createServer(async (req,res)=>{
     if(req.headers.host !== "127.0.0.1:3210" || req.method !== "GET") return res.writeHead(403).end();
     const url = new URL(req.url,"http://127.0.0.1:3210");
     const file = url.pathname.slice(1) || "index.html";
+    if(file==="komga") {
+      if(req.headers["sec-fetch-site"]!=="same-origin") return res.writeHead(403).end();
+      return await komga(url,res);
+    }
     if(file==="directory") {
       const rows=await directory(url.searchParams.get("series"));
       return res.writeHead(rows?200:404,{"Content-Type":"application/json"}).end(JSON.stringify(rows));
