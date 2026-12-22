@@ -1,17 +1,43 @@
+import {allow,origin,port} from "./access.mjs";
 import {komga} from "./komga.mjs";
 import {directory} from "./providers.mjs";
 import {updates,startUpdates} from "./updates.mjs";
 // Run with node server.mjs. Only serve the reader files on this computer.
 import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
-const files = {"sources.js":"text/javascript","fflate.js":"text/javascript","availability.js":"text/javascript","moon.svg":"image/svg+xml","studio.js":"text/javascript","studio.css":"text/css","catalog.js":"text/javascript","home.js":"text/javascript","index.html":"text/html","style.css":"text/css","reader.js":"text/javascript","discover.js":"text/javascript","chapters.js":"text/javascript","night.svg":"image/svg+xml","window.svg":"image/svg+xml","dawn.svg":"image/svg+xml"};
+const files = {
+  "login.js":"text/javascript",
+  "activity.js":"text/javascript",
+  "insights.js":"text/javascript",
+  "sw.js":"text/javascript",
+  "offline.html":"text/html",
+  "manifest.webmanifest":"application/manifest+json",
+  "icon-192.png":"image/png",
+  "icon-512.png":"image/png",
+  "sources.js":"text/javascript",
+  "fflate.js":"text/javascript",
+  "availability.js":"text/javascript",
+  "moon.svg":"image/svg+xml",
+  "studio.js":"text/javascript",
+  "studio.css":"text/css",
+  "catalog.js":"text/javascript",
+  "home.js":"text/javascript",
+  "index.html":"text/html",
+  "style.css":"text/css",
+  "reader.js":"text/javascript",
+  "discover.js":"text/javascript",
+  "chapters.js":"text/javascript",
+  "night.svg":"image/svg+xml",
+  "window.svg":"image/svg+xml",
+  "dawn.svg":"image/svg+xml"
+};
 // Keep recent image addresses in memory. No manga files are written to disk.
 const images=new Map();
 createServer(async (req,res)=>{
   try {
-    if(req.headers.host !== "127.0.0.1:3210" || req.method !== "GET") return res.writeHead(403).end();
-    const url = new URL(req.url,"http://127.0.0.1:3210");
+    const url = new URL(req.url,origin);
     const file = url.pathname.slice(1) || "index.html";
+    if(!await allow(req,res,file)) return;
     if(file==="komga") {
       if(req.headers["sec-fetch-site"]!=="same-origin") return res.writeHead(403).end();
       return await komga(url,res);
@@ -44,6 +70,7 @@ createServer(async (req,res)=>{
     if(file==="find" && title && title.length<=150)
       path="manga?title="+encodeURIComponent(title)+"&limit=10";
     if(/^[a-f0-9-]{36}$/.test(id)){
+      if(file==="newest") path="manga/"+id+"/feed?translatedLanguage[]=en&order[readableAt]=desc&limit=20";
       if(file==="profile") path="manga/"+id+"?includes[]=author&includes[]=artist&includes[]=manga&includes[]=cover_art";
       if(file==="score") path="statistics/manga/"+id;
       if(file==="feed") path="manga/"+id+"/feed?translatedLanguage[]=en&order[chapter]=asc&limit=100";
@@ -65,6 +92,6 @@ createServer(async (req,res)=>{
       while(images.size>3000) images.delete(images.keys().next().value);
     }
     res.writeHead(response.status,{"Content-Type":"application/json","Cache-Control":"no-store"}).end(JSON.stringify(data));
-  } catch { res.writeHead(502).end(); }
-}).listen(3210,"127.0.0.1",()=>console.log("Open http://127.0.0.1:3210"));
-startUpdates();
+  } catch { if(!res.headersSent) res.writeHead(502); res.end(); }
+}).listen(port,"127.0.0.1",()=>console.log("Open "+origin));
+if(process.env.YORU_NO_UPDATES!=="1") startUpdates();

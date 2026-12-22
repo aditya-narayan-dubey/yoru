@@ -154,3 +154,23 @@ body { width:min(94%,1440px) }
 #localNumber {width:115px}
 #copies div {margin-top:8px}
 #komgaBooks:not(:empty) { display:grid; gap:8px; max-height:30vh; overflow:auto; margin:16px 0 }
+
+/* Reading insights */
+#topbar { flex-wrap:wrap; column-gap:clamp(8px,1vw,16px) }
+#topbar #statsButton { background:none; color:var(--accent); padding:6px 0; border:none }
+#insights { width:min(88vw,740px); color:inherit; background:var(--base); padding:0 clamp(14px,3vw,30px) 20px; max-height:86dvh }
+#insights header { position:sticky; top:0; background:var(--base); z-index:1; gap:8px; padding:18px 0 }
+#insightTitle { font-size:clamp(23px,4vw,34px); margin:0 }
+#insights h3 { margin:24px 0 10px; font: bold 21px Georgia }
+#insights p { font-size:14px; color:#c8c2d3; line-height:1.5 }
+.metrics,#week { display:grid; grid-template-columns:repeat(4,1fr); gap:8px }
+.metrics div,#week { padding:14px; background:var(--panel); border-radius:14px; font-size:13px }
+.metrics b { display:block; color:var(--accent); font: bold 28px Georgia; margin-bottom:6px }
+#week { grid-template-columns:repeat(7,1fr); align-items:end; text-align:center; font-size:12px }
+#week i { display:block; background:var(--accent); margin:6px auto; width:60%; border-radius:5px }
+#awards,.actions,#inbox { display:flex; gap:8px; flex-wrap:wrap }
+#awards span { border-radius:24px; padding:8px 12px; background:var(--panel); color:#b7b1c2; font-size:13px }
+#awards .earned,#syncNow { color:var(--ink); background:var(--accent) }
+#inbox button { margin-bottom:10px }
+#watch[aria-pressed=true] { color:var(--accent) }
+@media(max-width:600px){ .metrics {grid-template-columns:1fr 1fr} #insights button {font-size:13px} #week {gap:2px;padding:10px 4px} }

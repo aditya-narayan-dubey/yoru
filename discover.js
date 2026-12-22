@@ -215,7 +215,8 @@ function showDetails(book) {
   byId("summary").textContent = book.summary || (book.id === 11
     ? "Naruto Uzumaki wants to become Hokage and earn the respect of the village that shunned him. His first test is learning to work alongside Sasuke and Sakura."
     : "");
-  details.showModal();
+  if(!details.open) details.showModal();
+  document.dispatchEvent(new Event("series-open"));
 }
 byId("back").onclick = () => details.close();
 byId("import").onclick = () => {

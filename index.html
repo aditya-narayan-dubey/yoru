@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e16">
+  <link rel="manifest" href="/manifest.webmanifest">
   <title>Yoru</title>
   <link rel="stylesheet" href="style.css">
   <script src="fflate.js" defer></script>
@@ -16,12 +18,15 @@
   <link rel="stylesheet" href="studio.css">
   <script src="sources.js" defer></script>
   <script src="studio.js" defer></script>
+  <script src="activity.js" defer></script>
+  <script src="insights.js" defer></script>
 </head>
 <body>
   <header id="topbar">
     <a href="#hero" aria-label="Home"><img src="moon.svg" width="39" height="39" alt=""></a>
     <a href="#discover">Discover</a><a href="#releases">Releases</a><a href="#charts">Ranking</a>
     <button id="shelf">Library</button><button id="recent">History</button>
+    <button id="statsButton">Insights</button>
     <form id="quick"><input type="search" placeholder="Search titles…" aria-label="Search catalog" required></form>
     <select aria-label="Color theme" id="theme"><option>Violet</option><option>Ocean</option><option>Crimson</option><option>AMOLED</option></select>
     <button id="add">＋ Open pages</button>
@@ -113,6 +118,7 @@
         <dl id="facts"></dl><p id="summary"></p>
         <label>My library <select id="state"><option value="">Choose shelf</option><option>Reading</option><option>Plan to read</option><option>Completed</option><option>On hold</option><option>Dropped</option></select></label>
         <button id="favorite" aria-pressed="false">☆ Favorite</button>
+        <button id="watch" hidden>Watch chapters</button>
         <p id="saveNote" role="status"></p>
       </div>
     </div>
@@ -148,5 +154,21 @@
     </div>
   </dialog>
   <dialog id="pdfBox"><header>Local PDF<button id="pdfClose">Close ×</button></header><iframe title="Local PDF reader" id="pdfFrame"></iframe></dialog>
+  <dialog id="insights" aria-labelledby="insightTitle">
+    <header><h2 id="insightTitle">Reading insights</h2><button id="exitStats">Close ×</button></header>
+    <div class="metrics">
+      <div><b id="pageTotal"></b>Pages</div><div><b id="readTime"></b>Active time</div>
+      <div><b id="streak"></b>Streak</div><div><b id="best"></b>Best streak</div>
+    </div>
+    <h3>Pages · Last 7 days</h3><div id="week"></div>
+    <h3>Achievements</h3><div id="awards"></div>
+    <h3>For you</h3><p id="reason"></p><div id="personal" class="rail"></div>
+    <h3>Chapter alerts</h3><p id="watching"></p><div id="inbox"></div>
+    <div class="actions"><button id="notify">Enable device alerts</button><button id="checkNow">Check now</button><button id="clearAlerts">Mark read</button></div>
+    <p id="checkStatus" role="status"></p>
+    <h3>Private account</h3><p id="syncState" role="status">Connecting…</p>
+    <div class="actions"><button id="syncNow">Sync now</button><button id="logout">Sign out</button></div>
+    <p id="installInfo">Your reading data syncs to this server. Local archives stay in this browser, including after sign-out.</p>
+  </dialog>
 </body>
 </html>

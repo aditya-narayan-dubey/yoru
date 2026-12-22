@@ -113,7 +113,7 @@ function routeSeries(){
     return;
   }
   const key=location.hash.slice(8);
-  const book=history.state?.book || library.find(b=>keyFor(b)===key) || shelves[key]?.book;
+  const book=history.state?.book || library.find(b=>keyFor(b)===key || staffCovers[b.id]?.split("/")[2]===key) || shelves[key]?.book || recentBooks.find(b=>b.dex===key) || (stored("watchList",{})[key] ? {id:key,dex:key,title:stored("watchList",{})[key].title,genres:[]} : null);
   if(book && !details.open) showDetails(book);
 }
 window.addEventListener("popstate",routeSeries);

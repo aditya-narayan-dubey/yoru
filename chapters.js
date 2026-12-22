@@ -39,10 +39,6 @@ function prepareChapters(book) {
   byId("chapterTools").hidden=true;
   currentRequest?.abort();
   choices.replaceChildren();
-  if (location.origin !== "http://127.0.0.1:3210") {
-    notice.textContent = "Run node server.mjs and open http://127.0.0.1:3210 for online chapters.";
-    return;
-  }
   notice.textContent = "Choose an edition to see available chapters.";
   byId("editions").replaceChildren();
   function find() {

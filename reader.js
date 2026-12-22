@@ -56,7 +56,7 @@ function progress(index) {
   byId("next").textContent=last<count ? "Next" : !session ? "Finish" : session.next ? "Next chapter" : "Chapters";
   if(session) {
     session.page=index;
-    rememberEdition(session);
+    if(!session.local && !session.key.startsWith("komga-")) rememberEdition(session);
     try {localStorage.setItem(session.key,JSON.stringify({id:session.id,page:index}));} catch {}
   } else {
     position=index;
@@ -128,7 +128,7 @@ function openReader(page=position) {
 function nextPage() {
   if(current+spread()<sources().length) return go(current+spread());
   if(session) session.advance=true;
-  else progress(0);
+  else { position=0; if(demo) try {localStorage.setItem("samplePage","0")} catch {} updateButton(); }
   reader.close();
 }
 
