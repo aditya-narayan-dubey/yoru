@@ -27,4 +27,9 @@ export async function komga(url,res) {
   if(!Number.isSafeInteger(page)||page<1) throw Error();
   const data=await (await get("books/"+book)).json();
   if(data.seriesId!==series || page>data.media.pagesCount) throw Error();
+  const image=await get("books/"+book+"/pages/"+page);
+  const type=image.headers.get("content-type")?.split(";")[0];
+  if(!/^image\/(png|jpeg|gif|webp|avif)$/.test(type)) throw Error();
+  const bytes=Buffer.from(await image.arrayBuffer());
+  res.writeHead(200,{"Content-Type":type,"Cache-Control":"private,max-age=300"}).end(bytes);
 }
