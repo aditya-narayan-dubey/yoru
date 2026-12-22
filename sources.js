@@ -177,6 +177,11 @@ async function komgaPanel(source){
         const button=document.createElement("button");
         const resume=saved.id===item.id ? saved.page : 0;
         button.textContent=item.title+" · "+item.pages+" pages"+(resume?" · Continue p. "+(resume+1):"");
+        button.onclick=()=>{
+          const urls=Array.from({length:item.pages},(_,i)=>path+"&book="+encodeURIComponent(item.id)+"&page="+(i+1));
+          session={key,edition,id:item.id,name:book.title,number:item.number,urls,render,next:null};
+          openReader(resume);
+        };
         area.append(button);
       }
     }
