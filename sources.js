@@ -13,6 +13,7 @@ function connectSources(book) {
     (edition==="6b1eb93e-473a-4ab3-9922-1a66d2a29a4a"?"naruto":null);
   selectedSource={edition,book};
   publisherPanel(key);
+  personalPanel(selectedSource);
 }
 
 function external(label,url) {
@@ -76,4 +77,18 @@ async function transact(mode,fn) {
     tx.oncomplete=()=>resolve(result.result);
     tx.onabort=()=>reject(tx.error);
   });
+}
+async function personalPanel(source) {
+  const {edition,book}=source;
+  const panel=byId("localShelf");
+  const note=byId("fileNote");
+  const box=byId("copies");
+  const input=byId("localNumber");
+  const picker=byId("archive");
+  const progressKey="personal-"+edition;
+  panel.open=false;
+  input.value="";
+  note.textContent="";
+  box.replaceChildren();
+  let chapters=[];
 }
