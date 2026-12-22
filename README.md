@@ -19,3 +19,5 @@ Only for users who already run Komga on this computer. Create private/komga.json
   }
 }
 ```
+
+The left key is the MangaDex edition UUID from the Yoru series URL or staffCovers cover path. The right value is the Komga series ID. Refresh the series to see Komga books. The adapter expects local HTTP on 127.0.0.1, X-API-Key authentication, and the v1 series books and book pages endpoints. The browser never receives the key. Local users of this server can read mapped titles. Do not expose this server on the public internet.
