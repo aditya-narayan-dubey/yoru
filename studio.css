@@ -148,3 +148,4 @@ body { width:min(94%,1440px) }
 #pdfFrame { width:100%; height:calc(100% - 96px); border:0 }
 #publishers:not(:empty),#localShelf { background:var(--panel); border-radius:14px; padding:16px; margin:12px 0 }
 #publishers p,#localShelf p {font-size:14px; margin:8px 0}
+#publishers div,#copies div {display:flex;gap:12px;flex-wrap:wrap;align-items:center}
