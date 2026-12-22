@@ -12,6 +12,7 @@ function connectSources(book) {
     publisherKeys.get(Number(Object.keys(staffCovers).find(k=>staffCovers[k].includes(edition)))) ||
     (edition==="6b1eb93e-473a-4ab3-9922-1a66d2a29a4a"?"naruto":null);
   selectedSource={edition,book};
+  publisherPanel(key);
 }
 
 function external(label,url) {
@@ -21,4 +22,21 @@ function external(label,url) {
   link.target="_blank";
   link.rel="noopener noreferrer";
   return link;
+}
+
+async function publisherPanel(key) {
+  const area=byId("publishers");
+  area.replaceChildren();
+  if(!key) return;
+  const tapas=key==="solo-leveling";
+  const name=tapas?"Tapas":"VIZ";
+  const home=tapas?"https://tapas.io/series/solo-leveling-comic/info":"https://www.viz.com/shonenjump/chapters/"+key;
+  const label=document.createElement("small");
+  label.textContent="OFFICIAL READERS · EXTERNAL";
+  const note=document.createElement("p");
+  note.textContent="Opens on the publisher’s site. Region, sign-in and payment rules may apply.";
+  const links=document.createElement("div");
+  links.append(external(name+" index",home));
+  if(tapas) links.append(external("Tappytoon","https://www.tappytoon.com/en/book/solo-leveling-official"));
+  area.append(label,note,links);
 }
