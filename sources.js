@@ -129,5 +129,28 @@ async function personalPanel(source) {
       openReader(page);
     } catch {note.textContent="Could not open this archive.";}
   }
+  byId("attach").onclick=()=>{
+    if(!input.value || !input.checkValidity() || input.valueAsNumber>Number.MAX_SAFE_INTEGER) {
+      note.textContent="Enter a chapter number first.";
+      input.focus();
+      return;
+    }
+    const n=input.valueAsNumber;
+    if(chapters.includes(n)) {note.textContent="Remove the existing copy before replacing it.";return;}
+    picker.onchange=async()=>{
+      const file=picker.files[0];
+      picker.value="";
+      if(!file) return;
+      try {
+        note.textContent="Checking archive…";
+        await archivePages(file);
+        await transact("readwrite",store=>store.add(file,[edition,n]));
+        if(source!==selectedSource) return;
+        note.textContent="Chapter "+n+" saved on this device.";
+        await paint();
+      } catch {if(source===selectedSource) note.textContent="Could not save. Check the archive and free browser storage.";}
+    };
+    picker.click();
+  };
   try {await paint();} catch {note.textContent="Browser storage unavailable.";}
 }
