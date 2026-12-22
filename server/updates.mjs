@@ -1,6 +1,6 @@
 // The private folder is ignored by Git and never served as a directory.
 import { readFile, mkdir, writeFile, rename } from "node:fs/promises";
-const folder = new URL("./private/", import.meta.url);
+const folder = new URL("../private/", import.meta.url);
 const cache = new URL("titles.json", folder);
 const temp = new URL("titles.tmp", folder);
 const interval = 30 * 60 * 1000;

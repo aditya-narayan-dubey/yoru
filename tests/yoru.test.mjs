@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {once} from 'node:events';
 import {randomUUID} from 'node:crypto';
-import './activity.js';
+import '../public/js/activity.js';
 
 test('streaks cross month boundaries and expire after a missed day',()=>{
   const days={'2026-10-31':{pages:2,seconds:20},'2026-11-01':{pages:5}};
@@ -52,7 +52,7 @@ test('owner login, access control, persistence and sync',async t=>{
   assert.equal((await call('/api/state')).status,401);
   assert.equal((await call('/api/login',{password:randomUUID()})).status,401);
   if(!process.env.YORU_BROWSER_TEST) return;
-  const {chromium}=await import(process.env.YORU_BROWSER_TEST);
+  const {chromium}=await import(process.env.YORU_BROWSER_TEST.startsWith('./') ? '../'+process.env.YORU_BROWSER_TEST : process.env.YORU_BROWSER_TEST);
   const browser=await chromium.launch({channel:process.env.YORU_CHANNEL||'msedge',headless:true});
   try{
     const errors=[];
@@ -151,9 +151,9 @@ test('HTTPS mode refuses an unclaimed database and checks secure cookies after s
   const env={...process.env,YORU_DATA:folder,YORU_ORIGIN:"https://yoru.home.arpa",YORU_PORT:"3210"};
   const {spawnSync}=await import("node:child_process");
   const run=(code,vars=env)=>spawnSync(process.execPath,['--input-type=module','-e',code],{env:vars,encoding:"utf8",windowsHide:true});
-  assert.match(run('import "./access.mjs"').stderr,/Create the owner/);
+  assert.match(run('import "./server/access.mjs"').stderr,/Create the owner/);
   const login=`
-    import {allow,origin} from "./access.mjs";
+    import {allow,origin} from "./server/access.mjs";
     import {Readable} from "node:stream";
     const req=Readable.from([Buffer.from(JSON.stringify({password:process.env.TEST_PASSWORD,setup:true}))]);
     Object.assign(req,{method:"POST",headers:{host:new URL(origin).host,origin,"content-type":"application/json"}});

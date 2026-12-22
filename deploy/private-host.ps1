@@ -6,7 +6,7 @@ if ($Origin.Scheme -ne 'https' -or $Origin.UserInfo -or $Origin.PathAndQuery -ne
 $prior = $env:YORU_ORIGIN
 try {
     $env:YORU_ORIGIN = $Origin.GetLeftPart([System.UriPartial]::Authority)
-    node (Join-Path $PSScriptRoot 'server.mjs')
+    node (Join-Path $PSScriptRoot '../server.mjs')
     if ($LASTEXITCODE -ne 0) { throw 'Yoru stopped. Check the owner setup and server output.' }
 } finally {
     $env:YORU_ORIGIN = $prior

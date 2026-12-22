@@ -1,7 +1,7 @@
-import {allow,origin,port} from "./access.mjs";
-import {komga} from "./komga.mjs";
-import {directory} from "./providers.mjs";
-import {updates,startUpdates} from "./updates.mjs";
+import {allow,origin,port} from "./server/access.mjs";
+import {komga} from "./server/komga.mjs";
+import {directory} from "./server/providers.mjs";
+import {updates,startUpdates} from "./server/updates.mjs";
 // Run with node server.mjs. Only serve the reader files on this computer.
 import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
@@ -31,6 +31,17 @@ const files = {
   "window.svg":"image/svg+xml",
   "dawn.svg":"image/svg+xml"
 };
+// Preserve existing URLs, including the root service worker scope.
+// Only explicitly listed files can be served.
+function assetPath(file) {
+  if(file==="catalog.js") return "data/"+file;
+  if(file==="fflate.js") return "vendor/"+file;
+  if(file==="sw.js") return file;
+  if(file.endsWith(".js")) return "js/"+file;
+  if(file.endsWith(".css")) return "css/"+file;
+  if(/\.(png|svg)$/.test(file)) return "images/"+file;
+  return file;
+}
 // Keep recent image addresses in memory. No manga files are written to disk.
 const images=new Map();
 createServer(async (req,res)=>{
@@ -48,7 +59,7 @@ createServer(async (req,res)=>{
     }
     if(file==="updates") return res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"}).end(JSON.stringify(updates));
     if(Object.hasOwn(files,file)){
-      const data = await readFile(new URL(file,import.meta.url));
+      const data = await readFile(new URL("./public/"+assetPath(file),import.meta.url));
       return res.writeHead(200,{"Content-Type":files[file]}).end(data);
     }
     const cover=/^cover\/([a-f0-9-]{36})\/([a-f0-9-]{36}\.(?:jpg|jpeg|png|webp))$/.exec(file);

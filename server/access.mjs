@@ -12,7 +12,7 @@ const host=new URL(origin);
 if(host.origin!==origin || (origin!==local && host.protocol!=="https:"))
   throw Error("Set YORU_ORIGIN to the exact HTTPS origin without a trailing slash.");
 
-const folder=process.env.YORU_DATA||fileURLToPath(new URL("./private/",import.meta.url));
+const folder=process.env.YORU_DATA||fileURLToPath(new URL("../private/",import.meta.url));
 mkdirSync(folder,{recursive:true,mode:0o700});
 const db=new DatabaseSync(join(folder,"reader.sqlite"));
 db.exec("CREATE TABLE IF NOT EXISTS owner(id INTEGER PRIMARY KEY CHECK(id=1),salt TEXT,hash BLOB); CREATE TABLE IF NOT EXISTS cloud(id INTEGER PRIMARY KEY CHECK(id=1),rev INTEGER,body TEXT)");
@@ -75,7 +75,7 @@ export async function allow(req,res,file){
   if(!post && ["login.js","moon.svg","manifest.webmanifest","sw.js","offline.html","icon-192.png","icon-512.png"].includes(file)) return true;
   if(!sessions.has(token)){
     if(file==="index.html" && !post){
-      const html=readFileSync(new URL("./login.html",import.meta.url),"utf8");
+      const html=readFileSync(new URL("../public/login.html",import.meta.url),"utf8");
       res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"}).end(html.replace("OWNER_ACTION",owner?"Sign in":"Create owner password"));
       return false;
     }

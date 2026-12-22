@@ -18,5 +18,5 @@ private/
 *.rar
 *.7z
 *.epub
-!icon-192.png
-!icon-512.png
+!/public/images/icon-192.png
+!/public/images/icon-512.png
