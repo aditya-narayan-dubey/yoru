@@ -1,0 +1,9 @@
+{
+    auto_https disable_redirects
+}
+
+{$YORU_ORIGIN:https://yoru.home.arpa} {
+    bind {$YORU_BIND:127.0.0.1}
+    tls internal
+    reverse_proxy 127.0.0.1:3210
+}
