@@ -7,4 +7,11 @@ export async function directory(key) {
   const response=await fetch(home,{signal:AbortSignal.timeout(18000)});
   if(!response.ok) throw Error();
   const html=await response.text();
- }
+  const entries=new Map();
+  if(tapas){
+    for(const match of html.matchAll(/href="\/episode\/(\d+)"[^>]*>[\s\S]{0,2400}?class="scene">\s*Episode\s+(\d+)/g))
+      entries.set(match[2],"https://tapas.io/episode/"+match[1]);
+  }
+  const data=[...entries].sort((a,b)=>Number(a[0])-Number(b[0]));
+  return data;
+}
