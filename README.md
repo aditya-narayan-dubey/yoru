@@ -1,3 +1,7 @@
 ## Additional sources
 
 Run node server.mjs and open http://127.0.0.1:3210. Official readers open only on click. VIZ index support covers Naruto, One Piece, Bleach, Jujutsu Kaisen, Chainsaw Man, Demon Slayer, My Hero Academia, One-Punch Man, Death Note and Hunter x Hunter. Solo Leveling has Tapas episode links from its public first listing page and a Tappytoon index. Episode numbers follow the directory and can differ from the viewer. The server caches public listings for one hour. Links can change. Access, prices, region restrictions and authentication are controlled by each publisher. These links do not supply pages to the built-in reader.
+
+### Save a chapter on this device
+
+Open a series, expand My chapters, enter the number, and select Add archive. Select one trusted CBZ or ZIP of images that you have permission to use. Repeat for additional chapters. Open the saved chapter from this section to use the reader. Reading progress is independent of MangaDex. Only adjacent local chapters advance automatically. These copies are stored in IndexedDB for this edition and browser profile. Keep the original files as clearing site data or eviction can remove saved copies. Remove deletes only the browser copy.
