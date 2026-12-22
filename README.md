@@ -9,3 +9,13 @@ Open a series, expand My chapters, enter the number, and select Add archive. Sel
 ### Optional local Komga server
 
 Only for users who already run Komga on this computer. Create private/komga.json in the project folder. Keep this file private and outside commits. Use a dedicated Komga account with access limited to the desired books. The example maps Solo Leveling to a series in your own Komga library.
+
+```json
+{
+  "port": 25600,
+  "apiKey": "YOUR_LOCAL_KOMGA_API_KEY",
+  "series": {
+    "32d76d19-8a05-4db0-9fc2-e0b0648fe9d0": "YOUR_KOMGA_SERIES_ID"
+  }
+}
+```
