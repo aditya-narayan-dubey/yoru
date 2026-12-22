@@ -10,4 +10,9 @@ export async function komga(url,res) {
   if(typeof series!=="string" || !/^[a-zA-Z0-9_-]+$/.test(series)) return json([]);
   const port=config.port??25600;
   if(!Number.isInteger(port)||port<1||port>65535||!config.apiKey) throw Error();
+  async function get(path){
+    const r=await fetch("http://127.0.0.1:"+port+"/api/v1/"+path,{headers:{"X-API-Key":config.apiKey},redirect:"error",signal:AbortSignal.timeout(12000)});
+    if(!r.ok) throw Error();
+    return r;
+  }
 }
