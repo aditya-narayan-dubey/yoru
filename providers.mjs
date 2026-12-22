@@ -11,6 +11,10 @@ export async function directory(key) {
   if(tapas){
     for(const match of html.matchAll(/href="\/episode\/(\d+)"[^>]*>[\s\S]{0,2400}?class="scene">\s*Episode\s+(\d+)/g))
       entries.set(match[2],"https://tapas.io/episode/"+match[1]);
+  } else {
+    for(const [,slug,n,id] of html.matchAll(/\/shonenjump\/([a-z0-9-]+)-chapter-(\d+)\/chapter\/(\d+)/g)){
+      if(slug===key) entries.set(n,"https://www.viz.com/shonenjump/"+slug+"-chapter-"+n+"/chapter/"+id+"?action=read");
+    }
   }
   const data=[...entries].sort((a,b)=>Number(a[0])-Number(b[0]));
   return data;
