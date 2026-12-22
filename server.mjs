@@ -1,3 +1,4 @@
+import {directory} from "./providers.mjs";
 import {updates,startUpdates} from "./updates.mjs";
 // Run with node server.mjs. Only serve the reader files on this computer.
 import {createServer} from "node:http";
@@ -10,6 +11,10 @@ createServer(async (req,res)=>{
     if(req.headers.host !== "127.0.0.1:3210" || req.method !== "GET") return res.writeHead(403).end();
     const url = new URL(req.url,"http://127.0.0.1:3210");
     const file = url.pathname.slice(1) || "index.html";
+    if(file==="directory") {
+      const rows=await directory(url.searchParams.get("series"));
+      return res.writeHead(rows?200:404,{"Content-Type":"application/json"}).end(JSON.stringify(rows));
+    }
     if(file==="updates") return res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"}).end(JSON.stringify(updates));
     if(Object.hasOwn(files,file)){
       const data = await readFile(new URL(file,import.meta.url));
