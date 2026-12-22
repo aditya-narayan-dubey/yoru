@@ -91,4 +91,12 @@ async function personalPanel(source) {
   note.textContent="";
   box.replaceChildren();
   let chapters=[];
+  async function paint(){
+    const keys=await transact("readonly",store=>store.getAllKeys(IDBKeyRange.bound([edition,0],[edition,Number.MAX_SAFE_INTEGER])));
+    if(source!==selectedSource) return;
+    chapters=keys.map(k=>k[1]);
+    if(chapters.length) panel.open=true;
+    box.replaceChildren();
+  }
+  try {await paint();} catch {note.textContent="Browser storage unavailable.";}
 }
