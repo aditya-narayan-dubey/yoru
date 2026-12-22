@@ -146,3 +146,4 @@ body { width:min(94%,1440px) }
 #outlets a { display:inline-block; color:var(--accent); padding:9px }
 #pdfBox { width:92vw; height:92dvh }
 #pdfFrame { width:100%; height:calc(100% - 96px); border:0 }
+#publishers:not(:empty),#localShelf { background:var(--panel); border-radius:14px; padding:16px; margin:12px 0 }
