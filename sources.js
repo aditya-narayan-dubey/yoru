@@ -48,5 +48,11 @@ async function publisherPanel(key) {
     if(!rows.length) throw Error();
     const unit=tapas?"Episode":"Chapter";
     status.textContent=rows.length+" "+name+" listings"+(tapas?" · Preview list only. Episode numbering may differ.":" · Standard edition");
+    const select=document.createElement("select");
+    select.setAttribute("aria-label",name+" "+unit);
+    for(const [num,url] of rows) select.add(new Option(unit+" "+num,url));
+    const go=external("Open on "+name,select.value);
+    select.onchange=()=>{go.href=select.value;};
+    links.prepend(select,go);
   } catch {status.textContent="Listings unavailable. Try the publisher index.";}
 }
