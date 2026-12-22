@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node -e \"require('node:fs').mkdirSync('empty-output',{recursive:true})\"",
-  "outputDirectory": "empty-output",
+  "buildCommand": "node -e \"const fs=require('node:fs');fs.mkdirSync('static-output',{recursive:true});fs.writeFileSync('static-output/robots.txt','User-agent: *\\nDisallow: /\\n')\"",
+  "outputDirectory": "static-output",
   "functions": {
     "api/index.js": {
       "includeFiles": "public/**",
