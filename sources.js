@@ -56,3 +56,15 @@ async function publisherPanel(key) {
     links.prepend(select,go);
   } catch {status.textContent="Listings unavailable. Try the publisher index.";}
 }
+
+// Store personal archives as blobs indexed by edition and chapter.
+let database;
+function localDB() {
+  if(!database) database=new Promise((resolve,reject)=>{
+    const request=indexedDB.open("yoru-private",1);
+    request.onupgradeneeded=()=>request.result.createObjectStore("archives");
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+  return database;
+}
