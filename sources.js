@@ -38,5 +38,15 @@ async function publisherPanel(key) {
   const links=document.createElement("div");
   links.append(external(name+" index",home));
   if(tapas) links.append(external("Tappytoon","https://www.tappytoon.com/en/book/solo-leveling-official"));
-  area.append(label,note,links);
+  const status=document.createElement("p");
+  status.textContent="Checking "+name+" listings…";
+  area.append(label,note,links,status);
+  try {
+    const res=await fetch("/directory?series="+key);
+    if(!res.ok) throw Error();
+    const rows=await res.json();
+    if(!rows.length) throw Error();
+    const unit=tapas?"Episode":"Chapter";
+    status.textContent=rows.length+" "+name+" listings"+(tapas?" · Preview list only. Episode numbering may differ.":" · Standard edition");
+  } catch {status.textContent="Listings unavailable. Try the publisher index.";}
 }
