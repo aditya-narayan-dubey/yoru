@@ -104,7 +104,15 @@ async function personalPanel(source) {
       const resume=saved.id===n ? saved.page : 0;
       read.textContent="Read Ch. "+n+(resume?" · Page "+(resume+1):"");
       read.onclick=()=>openCopy(n,resume);
-      row.append(read);
+      const remove=document.createElement("button");
+      remove.textContent="Remove";
+      remove.onclick=async()=>{
+        if(!confirm("Remove the saved copy of chapter "+n+" from this browser?")) return;
+        await transact("readwrite",store=>store.delete([edition,n]));
+        if(saved.id===n) try {localStorage.removeItem(progressKey);} catch {}
+        await paint();
+      };
+      row.append(read,remove);
       box.append(row);
     }
   }
